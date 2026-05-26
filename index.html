@@ -1,0 +1,1814 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-status-bar-style" content="default">
+<meta name="apple-mobile-web-app-title" content="Enxoval">
+<meta name="theme-color" content="#FDF8F3">
+<title>Enxoval do Bebê 👶</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Quicksand:wght@400;500;600;700&family=Caveat:wght@500;600&display=swap" rel="stylesheet">
+<style>
+:root{
+  --bg:#FDF8F3;--bg-alt:#F5EBE0;--card:#FFFFFF;
+  --ink:#5C4033;--ink-soft:#8B7560;--ink-light:#B8A088;
+  --mint:#B8E0D2;--mint-dark:#6FB5A0;--mint-bg:#E8F5F0;
+  --sky:#C9E4FF;--sky-dark:#7AB5E8;--sky-bg:#EAF4FD;
+  --rose:#FADADD;--rose-dark:#E89AA3;--rose-bg:#FDF0F2;
+  --butter:#FFF3C4;--butter-dark:#E8C66A;--butter-bg:#FFFAE8;
+  --lilac:#E0D5F5;--lilac-dark:#A490CC;
+  --coral:#FFD4B8;--coral-dark:#E89A72;
+  --ok:#6FB5A0;--warn:#E8A56A;--danger:#E89A8E;
+  --border:rgba(92,64,51,0.1);--border-strong:rgba(92,64,51,0.2);
+  --shadow:0 2px 8px rgba(92,64,51,0.06);--shadow-lg:0 4px 16px rgba(92,64,51,0.08);
+  --radius:14px;--radius-sm:10px;--radius-lg:20px;
+}
+*{box-sizing:border-box;margin:0;padding:0;-webkit-tap-highlight-color:transparent}
+html{font-size:16px;-webkit-text-size-adjust:100%}
+body{
+  font-family:'Quicksand',-apple-system,BlinkMacSystemFont,sans-serif;
+  background:var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(201,228,255,0.25) 0%, transparent 40%),
+    radial-gradient(circle at 85% 70%, rgba(250,218,221,0.25) 0%, transparent 40%),
+    radial-gradient(circle at 50% 90%, rgba(184,224,210,0.2) 0%, transparent 50%);
+  min-height:100vh;min-height:100dvh;
+  color:var(--ink);line-height:1.5;font-weight:500;
+  padding:env(safe-area-inset-top) env(safe-area-inset-right) env(safe-area-inset-bottom) env(safe-area-inset-left);
+}
+.container{max-width:1200px;margin:0 auto;padding:1rem .75rem 3rem}
+
+header{text-align:center;padding:.5rem 0 1rem}
+.hero-title{font-family:'Caveat',cursive;font-size:36px;font-weight:600;color:var(--ink);letter-spacing:.5px;margin-bottom:2px;line-height:1.1}
+.hero-sub{font-size:13px;color:var(--ink-soft);font-weight:500;padding:0 .5rem}
+.hero-emoji{display:inline-block;margin:0 4px;font-size:28px;vertical-align:middle}
+
+.tabs{display:flex;gap:6px;justify-content:center;margin-bottom:1.25rem;flex-wrap:wrap;padding:0 .25rem}
+.tab{
+  background:var(--card);border:1.5px solid var(--border);border-radius:999px;
+  padding:9px 18px;font-family:inherit;font-size:13px;font-weight:600;
+  color:var(--ink-soft);cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:6px;flex:1;justify-content:center;min-width:140px;max-width:200px;
+}
+.tab:hover{background:var(--bg-alt);color:var(--ink)}
+.tab.active{background:var(--mint);color:var(--ink);border-color:var(--mint-dark);box-shadow:var(--shadow)}
+.tab-icon{font-size:15px}
+
+.panel{display:none;animation:fadeIn .3s ease}
+.panel.active{display:block}
+@keyframes fadeIn{from{opacity:0;transform:translateY(8px)}to{opacity:1;transform:none}}
+
+.summary-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(140px,1fr));gap:10px;margin-bottom:1.25rem}
+.summary-card{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 14px;box-shadow:var(--shadow);position:relative;overflow:hidden;
+}
+.summary-card::before{content:'';position:absolute;top:0;left:0;right:0;height:3px}
+.summary-card.c-mint::before{background:var(--mint-dark)}
+.summary-card.c-sky::before{background:var(--sky-dark)}
+.summary-card.c-rose::before{background:var(--rose-dark)}
+.summary-card.c-butter::before{background:var(--butter-dark)}
+.summary-card.c-lilac::before{background:var(--lilac-dark)}
+.summary-card.c-coral::before{background:var(--coral-dark)}
+.sc-label{font-size:10.5px;color:var(--ink-soft);margin-bottom:3px;text-transform:uppercase;letter-spacing:.5px;font-weight:600}
+.sc-value{font-size:20px;font-weight:700;color:var(--ink);line-height:1.1}
+.sc-sub{font-size:10.5px;color:var(--ink-light);margin-top:3px}
+
+.orc-row{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 14px;margin-bottom:1.25rem;display:flex;align-items:center;
+  gap:10px;flex-wrap:wrap;box-shadow:var(--shadow);
+}
+.orc-row label{font-size:13px;color:var(--ink-soft);font-weight:600;white-space:nowrap}
+.orc-row input{
+  font-family:inherit;font-size:15px;font-weight:600;width:110px;
+  padding:8px 12px;border:1.5px solid var(--border-strong);border-radius:var(--radius-sm);
+  background:var(--bg-alt);color:var(--ink);outline:none;
+}
+.orc-row input:focus{border-color:var(--mint-dark);background:#fff}
+.orc-bar{flex:1;min-width:100px;height:10px;background:var(--bg-alt);border-radius:999px;overflow:hidden}
+.orc-fill{height:100%;background:linear-gradient(90deg,var(--mint),var(--mint-dark));border-radius:999px;transition:width .4s}
+.orc-pct{font-size:13px;color:var(--ink-soft);font-weight:700;min-width:42px;text-align:right}
+
+.section{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  margin-bottom:.85rem;overflow:hidden;box-shadow:var(--shadow);
+}
+.sec-head{
+  padding:14px 16px;cursor:pointer;user-select:none;
+  display:flex;align-items:center;justify-content:space-between;gap:10px;
+  transition:background .2s;
+}
+.sec-head:hover{background:var(--bg-alt)}
+.sec-title{display:flex;align-items:center;gap:8px;flex-wrap:wrap;font-weight:600;flex:1;min-width:0}
+.sec-emoji{font-size:20px;flex-shrink:0}
+.sec-name{font-size:14px;color:var(--ink)}
+.sec-badges{display:flex;gap:4px;flex-wrap:wrap}
+.sb{font-size:10px;padding:2px 8px;border-radius:999px;font-weight:700}
+.sb-ok{background:var(--mint-bg);color:#4A7A66}
+.sb-exc{background:var(--coral);color:#8B4E2F}
+.sb-pend{background:var(--butter);color:#8B6F2A}
+.sec-toggle{color:var(--ink-light);font-size:11px;font-weight:700;transition:transform .2s;flex-shrink:0}
+.sec-toggle.open{transform:rotate(180deg)}
+.sec-body{display:none;padding:0}
+.sec-body.open{display:block}
+
+.items-list{padding:4px 10px 10px}
+.item-card{
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 14px;margin-bottom:8px;
+}
+.item-card:last-child{margin-bottom:0}
+.item-top{display:flex;align-items:flex-start;justify-content:space-between;gap:8px;margin-bottom:8px}
+.item-name-row{flex:1;min-width:0}
+.item-name-inp{
+  background:transparent;border:none;font-family:inherit;font-size:14px;
+  font-weight:700;color:var(--ink);padding:2px 4px;border-radius:6px;outline:none;width:100%;
+}
+.item-name-inp:focus{background:var(--card);box-shadow:0 0 0 2px var(--mint)}
+.del-btn{
+  background:none;border:none;color:var(--ink-light);cursor:pointer;
+  font-size:14px;padding:4px 8px;opacity:.5;border-radius:8px;flex-shrink:0;
+}
+.del-btn:hover,.del-btn:active{opacity:1;color:var(--danger);background:var(--rose-bg)}
+
+.item-meta{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.status-sel{
+  background:var(--card);border:1px solid var(--border);font-family:inherit;
+  font-size:11.5px;cursor:pointer;padding:5px 10px;border-radius:999px;
+  color:var(--ink);font-weight:600;outline:none;
+}
+.s-comprado{background:var(--mint-bg);color:#4A7A66;border-color:var(--mint)}
+.s-reaproveitado{background:var(--sky-bg);color:#3A6B8F;border-color:var(--sky)}
+.s-pendente{background:var(--butter-bg);color:#8B6F2A;border-color:var(--butter)}
+.s-dispensavel{background:var(--bg-alt);color:var(--ink-light);border-color:var(--border)}
+.tipo-tag{
+  display:inline-block;padding:5px 10px;border-radius:999px;font-size:11px;
+  font-weight:600;cursor:pointer;user-select:none;border:1px solid transparent;
+}
+.tipo-e{background:var(--mint-bg);color:#4A7A66;border-color:var(--mint)}
+.tipo-o{background:var(--butter-bg);color:#8B6F2A;border-color:var(--butter)}
+.tipo-r{background:var(--sky-bg);color:#3A6B8F;border-color:var(--sky)}
+
+.item-row{display:grid;grid-template-columns:1fr 1fr;gap:10px;margin-bottom:10px}
+.field{display:flex;flex-direction:column;gap:4px}
+.field-label{font-size:10px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.qty-cell{display:inline-flex;align-items:center;gap:6px;background:var(--card);border:1px solid var(--border);border-radius:999px;padding:3px;width:fit-content}
+.qty-btn{
+  width:28px;height:28px;border-radius:50%;border:none;background:var(--bg-alt);
+  color:var(--ink);font-size:16px;font-weight:700;cursor:pointer;
+  display:inline-flex;align-items:center;justify-content:center;transition:all .15s;
+}
+.qty-btn:hover,.qty-btn:active{background:var(--mint);transform:scale(1.05)}
+.qty-val{min-width:28px;text-align:center;font-weight:700;font-size:14px}
+.inp-num,.inp-text{
+  background:var(--card);border:1px solid var(--border);font-family:inherit;
+  font-size:13px;color:var(--ink);font-weight:600;padding:6px 10px;
+  border-radius:8px;outline:none;width:100%;
+}
+.inp-num:focus,.inp-text:focus{border-color:var(--mint-dark);background:#fff}
+.inp-num{text-align:center;-moz-appearance:textfield}
+.inp-num::-webkit-outer-spin-button,.inp-num::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+
+.ref-block{background:var(--card);border-radius:var(--radius-sm);padding:10px 12px;margin-top:8px;border:1px solid var(--border)}
+.ref-numbers{display:flex;justify-content:space-between;align-items:center;gap:8px;margin-bottom:6px;flex-wrap:wrap}
+.ref-num{display:flex;flex-direction:column;gap:2px;min-width:0}
+.ref-num-lbl{font-size:9.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px;font-weight:700}
+.ref-num-val{font-size:15px;font-weight:700;color:var(--ink)}
+.ref-num-inp{
+  font-family:inherit;font-size:15px;font-weight:700;color:var(--ink);
+  background:var(--card);border:1px solid var(--border);border-radius:6px;
+  padding:2px 4px;width:48px;outline:none;text-align:center;
+  -moz-appearance:textfield;
+}
+.ref-num-inp::-webkit-outer-spin-button,.ref-num-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.ref-num-inp:focus{border-color:var(--mint-dark);background:#fff}
+.ref-block-empty{padding:8px}
+.ref-define-btn{
+  font-family:inherit;font-size:11.5px;font-weight:600;
+  padding:6px 12px;border:1px dashed var(--border-strong);border-radius:999px;
+  background:transparent;color:var(--ink-soft);cursor:pointer;width:100%;
+  transition:all .2s;
+}
+.ref-define-btn:hover,.ref-define-btn:active{background:var(--mint-bg);color:var(--ink);border-color:var(--mint-dark);border-style:solid}
+.ref-num-val.num-red{color:var(--danger)}
+.ref-num-val.num-ok{color:var(--mint-dark)}
+.ref-num-val.num-warn{color:var(--warn)}
+.prog-track{height:7px;background:var(--bg-alt);border-radius:999px;overflow:hidden;margin-bottom:4px}
+.prog-fill{height:100%;border-radius:999px;transition:width .4s}
+.pg-green{background:var(--mint-dark)}
+.pg-amber{background:var(--warn)}
+.pg-red{background:var(--danger)}
+.prog-lbl{font-size:10.5px;color:var(--ink-soft);display:flex;justify-content:space-between;font-weight:700}
+.pill{display:inline-block;font-size:10.5px;padding:3px 9px;border-radius:999px;white-space:nowrap;font-weight:700}
+.pill-ok{background:var(--mint-bg);color:#4A7A66}
+.pill-exc{background:var(--coral);color:#8B4E2F}
+.pill-pend{background:var(--butter);color:#8B6F2A}
+.pill-low{background:var(--sky-bg);color:#3A6B8F}
+.pill-na{background:var(--bg-alt);color:var(--ink-light)}
+
+.total-line{display:flex;justify-content:space-between;align-items:center;padding-top:8px;margin-top:8px;border-top:1px dashed var(--border);font-size:12px}
+.total-line-lbl{color:var(--ink-soft);font-weight:600}
+.total-line-val{font-weight:700;color:var(--ink)}
+
+.add-btn{
+  font-family:inherit;font-size:12px;font-weight:600;
+  padding:9px 16px;border:1.5px dashed var(--border-strong);border-radius:999px;
+  background:transparent;color:var(--ink-soft);cursor:pointer;margin:8px 12px 12px;
+  transition:all .2s;display:block;width:calc(100% - 24px);
+}
+.add-btn:hover,.add-btn:active{background:var(--mint-bg);color:var(--ink);border-color:var(--mint-dark);border-style:solid}
+
+.actions{display:flex;gap:8px;margin-top:1.25rem;flex-wrap:wrap;justify-content:center}
+.btn{
+  font-family:inherit;font-size:13px;font-weight:600;
+  padding:10px 18px;border:1.5px solid var(--border-strong);border-radius:999px;
+  background:var(--card);color:var(--ink);cursor:pointer;transition:all .2s;
+  display:inline-flex;align-items:center;gap:6px;box-shadow:var(--shadow);
+  flex:1;min-width:130px;max-width:220px;justify-content:center;
+}
+.btn:hover,.btn:active{background:var(--mint-bg);border-color:var(--mint-dark);transform:translateY(-1px)}
+.btn-reset{color:var(--rose-dark);border-color:var(--rose)}
+.btn-reset:hover,.btn-reset:active{background:var(--rose-bg);border-color:var(--rose-dark);color:#8B4E5A}
+
+.onda{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  margin-bottom:1rem;overflow:hidden;box-shadow:var(--shadow-lg);
+}
+.onda-head{padding:14px 16px;border-bottom:1px solid var(--border);position:relative}
+.onda-head::before{content:'';position:absolute;top:0;left:0;bottom:0;width:5px}
+.onda-1 .onda-head{background:var(--rose-bg)}
+.onda-1 .onda-head::before{background:var(--rose-dark)}
+.onda-2 .onda-head{background:var(--butter-bg)}
+.onda-2 .onda-head::before{background:var(--butter-dark)}
+.onda-3 .onda-head{background:var(--sky-bg)}
+.onda-3 .onda-head::before{background:var(--sky-dark)}
+.onda-title{display:flex;align-items:center;gap:8px;margin-bottom:5px;flex-wrap:wrap}
+.onda-label{font-family:'Caveat',cursive;font-size:24px;color:var(--ink);font-weight:600;line-height:1}
+.onda-tag{font-size:10px;padding:3px 9px;border-radius:999px;font-weight:700;text-transform:uppercase;letter-spacing:.4px}
+.ot-1{background:var(--rose);color:#8B4E5A}
+.ot-2{background:var(--butter);color:#8B6F2A}
+.ot-3{background:var(--sky);color:#3A6B8F}
+.onda-sub{font-size:12px;color:var(--ink-soft);font-weight:500}
+.onda-total{font-size:13px;color:var(--ink);font-weight:700;margin-top:6px}
+
+.plano-items{padding:6px 12px 10px}
+.plano-item{
+  background:var(--bg);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px;margin-bottom:8px;position:relative;transition:all .2s;
+}
+.plano-item:last-child{margin-bottom:0}
+.plano-item.done{opacity:.5}
+.plano-item.done .pi-name{text-decoration:line-through}
+.plano-item.adequate{background:var(--mint-bg);border-color:var(--mint)}
+.plano-item-head{display:flex;align-items:flex-start;gap:10px;margin-bottom:8px}
+.pi-chk{width:20px;height:20px;cursor:pointer;accent-color:var(--mint-dark);flex-shrink:0;margin-top:2px}
+.pi-main{flex:1;min-width:0}
+.pi-name{font-weight:700;color:var(--ink);font-size:14px;margin-bottom:3px;word-wrap:break-word}
+.pi-sub{font-size:11.5px;color:var(--ink-soft);font-weight:500;line-height:1.4}
+.cat-pill{display:inline-block;font-size:10px;padding:2px 8px;border-radius:999px;background:var(--bg-alt);color:var(--ink-soft);font-weight:700;white-space:nowrap;margin-right:4px}
+.adequate-badge{font-size:10px;padding:2px 8px;border-radius:999px;background:var(--mint-dark);color:#fff;font-weight:700;margin-left:4px;display:inline-block}
+.plano-item-grid{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;align-items:end;margin-top:8px;padding-top:8px;border-top:1px dashed var(--border)}
+.pg-field{display:flex;flex-direction:column;gap:3px}
+.pg-lbl{font-size:9.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.3px;font-weight:700}
+.pg-val{font-size:13px;font-weight:700;color:var(--ink)}
+.pg-val.num-red{color:var(--danger)}
+.pg-val.num-ok{color:var(--mint-dark)}
+.pg-val.num-warn{color:var(--warn)}
+.pu-inp{
+  background:var(--card);border:1px solid var(--border);font-family:inherit;
+  font-size:12px;font-weight:700;color:var(--ink);padding:4px 8px;border-radius:8px;
+  outline:none;text-align:right;width:100%;-moz-appearance:textfield;
+}
+.pu-inp::-webkit-outer-spin-button,.pu-inp::-webkit-inner-spin-button{-webkit-appearance:none;margin:0}
+.pu-inp:focus{border-color:var(--mint-dark)}
+.onda-total-row{
+  padding:12px 16px;background:var(--bg-alt);display:flex;justify-content:space-between;
+  align-items:center;font-size:13px;font-weight:700;color:var(--ink);
+}
+
+.excess-sec{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  overflow:hidden;margin-bottom:1rem;box-shadow:var(--shadow);
+}
+.excess-head{
+  padding:14px 18px;background:var(--coral);font-family:'Caveat',cursive;
+  font-size:22px;color:#8B4E2F;font-weight:600;
+}
+.excess-item{
+  padding:12px 16px;border-bottom:1px solid var(--border);font-size:13px;color:var(--ink);
+  display:flex;justify-content:space-between;align-items:center;gap:10px;flex-wrap:wrap;
+}
+.excess-item:last-child{border-bottom:none}
+.excess-item strong{color:var(--ink);font-weight:700}
+.excess-tag{font-size:10.5px;padding:4px 10px;border-radius:999px;background:var(--coral);color:#8B4E2F;font-weight:700;white-space:nowrap}
+
+.info-box{
+  background:var(--butter-bg);border:1px solid var(--butter);
+  border-radius:var(--radius);padding:12px 14px;margin:.85rem 0;
+  font-size:12px;color:#8B6F2A;font-weight:500;line-height:1.5;
+}
+
+.toast{
+  position:fixed;bottom:24px;left:50%;transform:translateX(-50%) translateY(120px);
+  background:var(--mint);color:var(--ink);padding:10px 20px;border-radius:999px;
+  font-weight:700;font-size:13px;box-shadow:var(--shadow-lg);z-index:1000;
+  transition:transform .3s;pointer-events:none;
+}
+.toast.show{transform:translateX(-50%) translateY(0)}
+
+footer{text-align:center;font-size:11px;color:var(--ink-light);margin-top:2rem;padding:1rem 0;font-weight:500}
+footer span{color:var(--rose-dark);margin:0 3px}
+
+.filter-box{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius-lg);
+  padding:14px 16px;margin-bottom:1rem;box-shadow:var(--shadow);
+}
+.filter-header{display:flex;justify-content:space-between;align-items:center;margin-bottom:12px;gap:10px;flex-wrap:wrap}
+.filter-title{font-family:'Caveat',cursive;font-size:22px;color:var(--ink);font-weight:600;line-height:1}
+.filter-clear{
+  font-family:inherit;font-size:11px;font-weight:700;background:transparent;
+  border:1px solid var(--border-strong);border-radius:999px;padding:5px 12px;
+  color:var(--ink-soft);cursor:pointer;transition:all .2s;
+}
+.filter-clear:hover,.filter-clear:active{background:var(--rose-bg);color:var(--rose-dark);border-color:var(--rose-dark)}
+.filter-row{margin-bottom:12px}
+.filter-row:last-child{margin-bottom:0}
+.filter-label{display:block;font-size:10.5px;color:var(--ink-soft);text-transform:uppercase;letter-spacing:.4px;font-weight:700;margin-bottom:6px}
+.filter-search{
+  width:100%;font-family:inherit;font-size:14px;font-weight:500;
+  padding:10px 14px;border:1.5px solid var(--border-strong);border-radius:999px;
+  background:var(--bg-alt);color:var(--ink);outline:none;
+}
+.filter-search:focus{border-color:var(--mint-dark);background:#fff}
+.chip-group{display:flex;flex-wrap:wrap;gap:6px}
+.chip{
+  font-family:inherit;font-size:11.5px;font-weight:600;
+  padding:6px 12px;border:1px solid var(--border);border-radius:999px;
+  background:var(--bg-alt);color:var(--ink-soft);cursor:pointer;transition:all .15s;
+  white-space:nowrap;
+}
+.chip:hover,.chip:active{transform:translateY(-1px)}
+.chip.active{background:var(--ink);color:var(--card);border-color:var(--ink)}
+.chip-mint.active{background:var(--mint-dark);border-color:var(--mint-dark);color:#fff}
+.chip-sky.active{background:var(--sky-dark);border-color:var(--sky-dark);color:#fff}
+.chip-butter.active{background:var(--butter-dark);border-color:var(--butter-dark);color:#fff}
+.chip-coral.active{background:var(--coral-dark);border-color:var(--coral-dark);color:#fff}
+.chip-rose.active{background:var(--rose-dark);border-color:var(--rose-dark);color:#fff}
+.chip-lilac.active{background:var(--lilac-dark);border-color:var(--lilac-dark);color:#fff}
+.chip-gray.active{background:var(--ink-soft);border-color:var(--ink-soft);color:#fff}
+.sort-sel{
+  width:100%;font-family:inherit;font-size:13px;font-weight:600;
+  padding:9px 14px;border:1.5px solid var(--border-strong);border-radius:var(--radius-sm);
+  background:var(--card);color:var(--ink);outline:none;cursor:pointer;
+}
+.sort-sel:focus{border-color:var(--mint-dark)}
+
+.resumo-count{
+  font-size:12px;color:var(--ink-soft);font-weight:600;
+  margin-bottom:.75rem;padding:0 4px;display:flex;justify-content:space-between;align-items:center;
+}
+.resumo-count strong{color:var(--ink);font-weight:700}
+
+.resumo-item{
+  background:var(--card);border:1px solid var(--border);border-radius:var(--radius);
+  padding:12px 14px;margin-bottom:8px;box-shadow:var(--shadow);
+  display:grid;grid-template-columns:1fr auto;gap:10px;align-items:center;
+}
+.ri-main{min-width:0}
+.ri-name{font-size:13.5px;font-weight:700;color:var(--ink);margin-bottom:3px;word-wrap:break-word}
+.ri-meta{display:flex;flex-wrap:wrap;gap:5px;align-items:center;font-size:11px}
+.ri-cat{background:var(--bg-alt);color:var(--ink-soft);padding:2px 8px;border-radius:999px;font-weight:700;font-size:10px}
+.ri-st{padding:2px 8px;border-radius:999px;font-weight:700;font-size:10px}
+.ri-tipo{padding:2px 7px;border-radius:999px;font-weight:700;font-size:10px}
+.ri-right{text-align:right;min-width:90px}
+.ri-qtd-line{font-size:11px;color:var(--ink-soft);font-weight:600;margin-bottom:3px}
+.ri-qtd-line strong{font-size:16px;color:var(--ink);font-weight:700}
+.ri-prog{height:5px;width:80px;background:var(--bg-alt);border-radius:999px;overflow:hidden;margin-left:auto}
+.ri-prog-fill{height:100%;border-radius:999px;transition:width .4s}
+.ri-pill{margin-top:5px;display:inline-block}
+.ri-empty{
+  text-align:center;padding:2rem 1rem;color:var(--ink-light);
+  background:var(--card);border:1px dashed var(--border-strong);border-radius:var(--radius);
+  font-size:13px;
+}
+
+@media (min-width: 720px){
+  .container{padding:1.5rem 1rem 3rem}
+  .hero-title{font-size:42px}
+  .hero-emoji{font-size:34px}
+  .sec-name{font-size:15px}
+  .item-row{grid-template-columns:auto 1fr 1fr 1fr}
+  .plano-item-grid{grid-template-columns:repeat(4,1fr)}
+}
+@media (min-width: 900px){
+  .item-row{grid-template-columns:auto 1fr 1fr 1.5fr}
+}
+
+@media print {
+  body{background:#fff}
+  .tabs,.actions,.add-btn,.del-btn,.btn{display:none !important}
+  .panel{display:block !important}
+  .section,.onda{break-inside:avoid;box-shadow:none}
+}
+
+/* === Firebase login & sync UI === */
+.auth-screen{
+  position:fixed;inset:0;background:var(--bg);
+  background-image:
+    radial-gradient(circle at 15% 10%, rgba(201,228,255,0.4) 0%, transparent 50%),
+    radial-gradient(circle at 85% 70%, rgba(250,218,221,0.4) 0%, transparent 50%);
+  z-index:9999;display:flex;align-items:center;justify-content:center;
+  padding:1rem;animation:fadeIn .4s ease;
+}
+.auth-card{
+  background:var(--card);border:1px solid var(--border);
+  border-radius:var(--radius-lg);padding:2rem 1.75rem;
+  max-width:380px;width:100%;text-align:center;
+  box-shadow:var(--shadow-lg);
+}
+.auth-emoji{font-size:48px;margin-bottom:8px}
+.auth-title{font-family:'Caveat',cursive;font-size:34px;color:var(--ink);font-weight:600;line-height:1.1;margin-bottom:6px}
+.auth-sub{font-size:13px;color:var(--ink-soft);margin-bottom:1.5rem;line-height:1.5}
+.btn-google{
+  display:inline-flex;align-items:center;justify-content:center;gap:10px;
+  font-family:inherit;font-size:14px;font-weight:600;
+  padding:12px 24px;border:1.5px solid var(--border-strong);
+  border-radius:999px;background:var(--card);color:var(--ink);
+  cursor:pointer;transition:all .2s;box-shadow:var(--shadow);width:100%;
+}
+.btn-google:hover,.btn-google:active{background:var(--mint-bg);border-color:var(--mint-dark);transform:translateY(-1px)}
+.btn-google svg{width:18px;height:18px;flex-shrink:0}
+.auth-error{
+  margin-top:1rem;padding:10px 14px;background:var(--rose-bg);
+  border:1px solid var(--rose);border-radius:var(--radius);
+  color:#8B4E5A;font-size:12px;font-weight:600;display:none;
+}
+.auth-error.show{display:block}
+.auth-loading{
+  display:inline-block;width:16px;height:16px;border:2px solid var(--mint);
+  border-top-color:var(--mint-dark);border-radius:50%;
+  animation:spin .8s linear infinite;
+}
+@keyframes spin{to{transform:rotate(360deg)}}
+
+.sync-bar{
+  display:flex;align-items:center;justify-content:center;gap:8px;
+  padding:6px 12px;background:var(--card);border:1px solid var(--border);
+  border-radius:999px;font-size:11px;font-weight:600;color:var(--ink-soft);
+  box-shadow:var(--shadow);margin:0 auto 1rem;width:fit-content;
+  max-width:90%;flex-wrap:wrap;
+}
+.sync-dot{
+  display:inline-block;width:8px;height:8px;border-radius:50%;
+  background:var(--ink-light);transition:background .3s;flex-shrink:0;
+}
+.sync-dot.synced{background:var(--mint-dark);box-shadow:0 0 0 0 var(--mint-dark);animation:pulse 2s infinite}
+.sync-dot.saving{background:var(--butter-dark);animation:blink 1s infinite}
+.sync-dot.offline{background:var(--danger)}
+.sync-dot.error{background:var(--danger);animation:blink 1s infinite}
+@keyframes pulse{
+  0%{box-shadow:0 0 0 0 rgba(111,181,160,0.6)}
+  70%{box-shadow:0 0 0 6px rgba(111,181,160,0)}
+  100%{box-shadow:0 0 0 0 rgba(111,181,160,0)}
+}
+@keyframes blink{50%{opacity:0.4}}
+.sync-user{display:inline-flex;align-items:center;gap:5px;padding:0 6px;border-left:1px solid var(--border);margin-left:2px}
+.sync-user img{width:18px;height:18px;border-radius:50%;flex-shrink:0}
+.sync-user-name{font-size:11px;color:var(--ink);font-weight:600;max-width:120px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap}
+.btn-logout{
+  background:none;border:none;font-family:inherit;font-size:11px;font-weight:600;
+  color:var(--rose-dark);cursor:pointer;padding:2px 6px;border-radius:6px;
+}
+.btn-logout:hover,.btn-logout:active{background:var(--rose-bg)}
+
+.welcome-overlay{
+  position:fixed;inset:0;background:rgba(92,64,51,0.5);z-index:9000;
+  display:flex;align-items:center;justify-content:center;padding:1rem;
+  animation:fadeIn .3s ease;
+}
+.welcome-card{
+  background:var(--card);border-radius:var(--radius-lg);padding:1.5rem;
+  max-width:420px;width:100%;box-shadow:var(--shadow-lg);
+}
+.welcome-card h2{font-family:'Caveat',cursive;font-size:30px;color:var(--ink);font-weight:600;line-height:1.1;margin-bottom:10px;text-align:center}
+.welcome-card p{font-size:13px;color:var(--ink-soft);line-height:1.5;margin-bottom:1rem}
+.welcome-actions{display:flex;flex-direction:column;gap:8px}
+.welcome-actions .btn{width:100%;max-width:none}
+
+</style>
+</head>
+<body>
+
+<!-- Tela de login (mostrada antes de tudo até autenticar) -->
+<div class="auth-screen" id="auth-screen">
+  <div class="auth-card">
+    <div class="auth-emoji">🧸</div>
+    <div class="auth-title">Enxoval do Nosso Bebê</div>
+    <div class="auth-sub">Entre com sua conta Google para acessar e sincronizar o enxoval em todos os seus dispositivos.</div>
+    <button class="btn-google" id="btn-login" onclick="loginGoogle()">
+      <svg viewBox="0 0 24 24"><path fill="#4285F4" d="M22.56 12.25c0-.78-.07-1.53-.2-2.25H12v4.26h5.92c-.26 1.37-1.04 2.53-2.21 3.31v2.77h3.57c2.08-1.92 3.28-4.74 3.28-8.09z"/><path fill="#34A853" d="M12 23c2.97 0 5.46-.98 7.28-2.66l-3.57-2.77c-.98.66-2.23 1.06-3.71 1.06-2.86 0-5.29-1.93-6.16-4.53H2.18v2.84C3.99 20.53 7.7 23 12 23z"/><path fill="#FBBC05" d="M5.84 14.09c-.22-.66-.35-1.36-.35-2.09s.13-1.43.35-2.09V7.07H2.18C1.43 8.55 1 10.22 1 12s.43 3.45 1.18 4.93l2.85-2.22.81-.62z"/><path fill="#EA4335" d="M12 5.38c1.62 0 3.06.56 4.21 1.64l3.15-3.15C17.45 2.09 14.97 1 12 1 7.7 1 3.99 3.47 2.18 7.07l3.66 2.84c.87-2.6 3.3-4.53 6.16-4.53z"/></svg>
+      <span id="btn-login-label">Entrar com Google</span>
+    </button>
+    <div class="auth-error" id="auth-error"></div>
+  </div>
+</div>
+
+<!-- Overlay de boas-vindas (primeiro acesso ao Firestore) -->
+<div class="welcome-overlay" id="welcome-overlay" style="display:none">
+  <div class="welcome-card">
+    <h2>Bem-vindo! 🎉</h2>
+    <p>Esta é a primeira vez que alguém da família entra. Como você quer começar?</p>
+    <div class="welcome-actions">
+      <button class="btn btn-primary" onclick="welcomeUseLocal()">📱 Usar dados que tenho neste dispositivo</button>
+      <button class="btn" onclick="welcomeImportFile()">📤 Importar arquivo JSON salvo</button>
+      <button class="btn" onclick="welcomeUseDefaults()">🌱 Começar do zero (dados padrão)</button>
+    </div>
+    <input type="file" id="welcome-import-file" accept=".json" style="display:none" onchange="welcomeImportHandler(event)">
+  </div>
+</div>
+
+<div class="container">
+<header>
+  <div class="hero-title"><span class="hero-emoji">🧸</span>Enxoval do Nosso Bebê<span class="hero-emoji">🍼</span></div>
+  <div class="hero-sub">Esperamos por você com muito amor · agosto 2026 · São Paulo</div>
+</header>
+
+<div class="sync-bar" id="sync-bar" style="display:none">
+  <span class="sync-dot synced" id="sync-dot"></span>
+  <span id="sync-text">Sincronizado</span>
+  <span class="sync-user" id="sync-user">
+    <img id="sync-avatar" alt="">
+    <span class="sync-user-name" id="sync-name"></span>
+    <button class="btn-logout" onclick="logout()">sair</button>
+  </span>
+</div>
+
+
+<nav class="tabs">
+  <button class="tab active" data-tab="enxoval" onclick="switchTab('enxoval')">
+    <span class="tab-icon">🧺</span> Enxoval
+  </button>
+  <button class="tab" data-tab="resumo" onclick="switchTab('resumo')">
+    <span class="tab-icon">📋</span> Resumo
+  </button>
+  <button class="tab" data-tab="compras" onclick="switchTab('compras')">
+    <span class="tab-icon">🛒</span> Compras
+  </button>
+</nav>
+
+<section id="panel-enxoval" class="panel active">
+  <div class="orc-row">
+    <label for="orc">💰 Orçamento:</label>
+    <input type="number" id="orc" value="5000" step="100" inputmode="numeric" oninput="saveData();renderSummary()">
+    <div class="orc-bar"><div class="orc-fill" id="orc-fill" style="width:0%"></div></div>
+    <span class="orc-pct" id="orc-pct">0%</span>
+  </div>
+
+  <div class="summary-grid" id="summary-grid"></div>
+
+  <div class="info-box">
+    💡 <strong>Como usar:</strong> toque no status para mudar (comprado, reaproveitado...). Use <strong>+</strong> e <strong>−</strong> para ajustar quantidade. Tudo é salvo no seu dispositivo.
+  </div>
+
+  <div id="sec-container"></div>
+
+  <div class="actions">
+    <button class="btn" onclick="exportar()">📥 Baixar</button>
+    <button class="btn" onclick="importarClick()">📤 Importar</button>
+    <input type="file" id="import-file" accept=".json" style="display:none" onchange="importar(event)">
+    <button class="btn" onclick="compartilhar()">🔗 Compartilhar</button>
+    <button class="btn" onclick="imprimir()">🖨️ Imprimir</button>
+    <button class="btn btn-reset" onclick="resetParaPadrao()">🔄 Restaurar padrão</button>
+  </div>
+</section>
+
+<section id="panel-resumo" class="panel">
+  <div class="summary-grid" id="resumo-summary"></div>
+
+  <div class="filter-box">
+    <div class="filter-header">
+      <span class="filter-title">🔍 Filtrar e ordenar</span>
+      <button class="filter-clear" onclick="clearFilters()">Limpar filtros</button>
+    </div>
+
+    <div class="filter-row">
+      <input type="text" class="filter-search" id="f-search" placeholder="🔎 Buscar item por nome..." oninput="renderResumo()">
+    </div>
+
+    <div class="filter-row">
+      <span class="filter-label">Categoria</span>
+      <div class="chip-group" id="f-cat-group"></div>
+    </div>
+
+    <div class="filter-row">
+      <span class="filter-label">Status</span>
+      <div class="chip-group">
+        <button class="chip" data-filter="status" data-value="all" onclick="toggleChip(this)">Todos</button>
+        <button class="chip chip-mint" data-filter="status" data-value="comprado" onclick="toggleChip(this)">✅ Comprado</button>
+        <button class="chip chip-sky" data-filter="status" data-value="reaproveitado" onclick="toggleChip(this)">♻️ Reaproveitado</button>
+        <button class="chip chip-butter" data-filter="status" data-value="pendente" onclick="toggleChip(this)">⏳ Pendente</button>
+        <button class="chip chip-gray" data-filter="status" data-value="dispensável" onclick="toggleChip(this)">— Dispensável</button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <span class="filter-label">Situação (qtd. vs ideal)</span>
+      <div class="chip-group">
+        <button class="chip" data-filter="situacao" data-value="all" onclick="toggleChip(this)">Todas</button>
+        <button class="chip chip-mint" data-filter="situacao" data-value="ok" onclick="toggleChip(this)">✓ No ideal</button>
+        <button class="chip chip-coral" data-filter="situacao" data-value="exc" onclick="toggleChip(this)">⚠ Excesso</button>
+        <button class="chip chip-butter" data-filter="situacao" data-value="pend" onclick="toggleChip(this)">↓ Falta</button>
+        <button class="chip chip-sky" data-filter="situacao" data-value="low" onclick="toggleChip(this)">~ No mínimo</button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <span class="filter-label">Tipo</span>
+      <div class="chip-group">
+        <button class="chip" data-filter="tipo" data-value="all" onclick="toggleChip(this)">Todos</button>
+        <button class="chip chip-mint" data-filter="tipo" data-value="e" onclick="toggleChip(this)">Essencial</button>
+        <button class="chip chip-butter" data-filter="tipo" data-value="o" onclick="toggleChip(this)">Opcional</button>
+        <button class="chip chip-sky" data-filter="tipo" data-value="r" onclick="toggleChip(this)">Reaproveitar</button>
+      </div>
+    </div>
+
+    <div class="filter-row">
+      <span class="filter-label">Ordenar por</span>
+      <select class="sort-sel" id="f-sort" onchange="renderResumo()">
+        <option value="categoria">Categoria (padrão)</option>
+        <option value="nome">Nome (A-Z)</option>
+        <option value="nome-desc">Nome (Z-A)</option>
+        <option value="falta-desc">Maior falta primeiro</option>
+        <option value="excesso-desc">Maior excesso primeiro</option>
+        <option value="progresso-asc">Menor progresso primeiro</option>
+        <option value="progresso-desc">Maior progresso primeiro</option>
+        <option value="qtd-desc">Maior quantidade</option>
+        <option value="qtd-asc">Menor quantidade</option>
+      </select>
+    </div>
+  </div>
+
+  <div class="resumo-count" id="resumo-count"></div>
+  <div id="resumo-list"></div>
+</section>
+
+<section id="panel-compras" class="panel">
+  <div class="summary-grid" id="compras-summary"></div>
+  <div class="info-box">
+    💡 Os itens sincronizam com a aba <strong>Enxoval</strong>. Quando atingem a quantidade ideal, aparecem marcados como <span class="adequate-badge">✓ ideal</span> e você pode pausar a compra.
+  </div>
+  <div id="ondas-container"></div>
+  <div class="excess-sec">
+    <div class="excess-head">📦 Itens em excesso</div>
+    <div id="excess-list"></div>
+  </div>
+</section>
+</div>
+
+<div class="toast" id="toast">✓ Salvo</div>
+
+<footer>Feito com <span>♥</span> para receber nosso pequeno</footer>
+
+<!-- Firebase via CDN (módulo ES) -->
+<script type="module">
+import { initializeApp } from "https://www.gstatic.com/firebasejs/12.13.0/firebase-app.js";
+import {
+  getAuth, GoogleAuthProvider, signInWithPopup, signOut, onAuthStateChanged
+} from "https://www.gstatic.com/firebasejs/12.13.0/firebase-auth.js";
+import {
+  getFirestore, doc, getDoc, setDoc, onSnapshot
+} from "https://www.gstatic.com/firebasejs/12.13.0/firebase-firestore.js";
+
+const firebaseConfig = {
+  apiKey: "AIzaSyDpasXjnESeOOLt5bq5ghOIt8Zl93-LCCg",
+  authDomain: "enxoval-bebe-olavo.firebaseapp.com",
+  projectId: "enxoval-bebe-olavo",
+  storageBucket: "enxoval-bebe-olavo.firebasestorage.app",
+  messagingSenderId: "627853754006",
+  appId: "1:627853754006:web:3db0ea873a31328d1f0cb7"
+};
+
+const app = initializeApp(firebaseConfig);
+const auth = getAuth(app);
+const db = getFirestore(app);
+const provider = new GoogleAuthProvider();
+const DOC_REF = doc(db, 'enxoval', 'main');
+
+// Expose ao escopo global para o script clássico abaixo
+window.FB = {
+  auth, db, provider, DOC_REF,
+  signInWithPopup, signOut, onAuthStateChanged,
+  doc, getDoc, setDoc, onSnapshot
+};
+
+// Sinaliza que Firebase carregou (dispara o init quando script clássico estiver pronto)
+window.__firebaseReady = true;
+window.dispatchEvent(new CustomEvent('firebase-ready'));
+</script>
+
+<script>
+const CATS=[
+  {id:'roupas_nb',   label:'Roupas — New Born (P-0)',      icon:'👶',showRef:true},
+  {id:'roupas_03',   label:'Roupas — 0 a 3 meses',         icon:'👕',showRef:true},
+  {id:'roupas_06',   label:'Roupas — 3 a 6 meses',         icon:'👕',showRef:true},
+  {id:'roupas_09',   label:'Roupas — 6 a 9 meses',         icon:'👕',showRef:true},
+  {id:'roupas_12',   label:'Roupas — 12 meses',            icon:'🧥',showRef:true},
+  {id:'tecido',      label:'Enxoval de tecido e acessórios',icon:'🧺',showRef:true},
+  {id:'quarto',      label:'Quarto e sono',                icon:'🛏️',showRef:false},
+  {id:'higiene',     label:'Higiene e saúde',              icon:'🛁',showRef:false},
+  {id:'alimentacao', label:'Alimentação',                  icon:'🍼',showRef:false},
+  {id:'passeio',     label:'Passeio e transporte',         icon:'🚗',showRef:false},
+  {id:'documentos',  label:'Documentos',                   icon:'📄',showRef:false},
+];
+
+const DEFAULT_DATA={
+  roupas_nb:[
+    {n:'Body manga curta',t:'e',s:'comprado',q:3,pu:0,obs:'NB',ref_min:4,ref_ideal:8},
+    {n:'Body manga longa',t:'e',s:'comprado',q:13,pu:0,obs:'NB — prioridade ML',ref_min:6,ref_ideal:10},
+    {n:'Calça',t:'e',s:'comprado',q:3,pu:0,obs:'NB',ref_min:4,ref_ideal:6},
+    {n:'Macacão manga longa',t:'e',s:'comprado',q:4,pu:0,obs:'NB',ref_min:3,ref_ideal:6},
+    {n:'Macacão manga curta',t:'e',s:'pendente',q:0,pu:0,obs:'NB — baixa prioridade',ref_min:0,ref_ideal:2},
+    {n:'Short',t:'o',s:'comprado',q:1,pu:0,obs:'NB',ref_min:0,ref_ideal:2},
+    {n:'Blusa manga curta',t:'e',s:'comprado',q:1,pu:0,obs:'NB',ref_min:2,ref_ideal:4},
+    {n:'Blusa manga longa',t:'e',s:'comprado',q:4,pu:0,obs:'NB',ref_min:3,ref_ideal:5},
+    {n:'Casaco',t:'e',s:'pendente',q:0,pu:0,obs:'NB — agosto frio: urgente',ref_min:2,ref_ideal:3},
+  ],
+  roupas_03:[
+    {n:'Body manga curta',t:'e',s:'comprado',q:29,pu:0,obs:'0-3m',ref_min:8,ref_ideal:15},
+    {n:'Body manga longa',t:'e',s:'comprado',q:14,pu:0,obs:'0-3m',ref_min:8,ref_ideal:15},
+    {n:'Calça',t:'e',s:'comprado',q:8,pu:0,obs:'0-3m',ref_min:5,ref_ideal:8},
+    {n:'Macacão manga longa',t:'e',s:'comprado',q:2,pu:0,obs:'0-3m',ref_min:4,ref_ideal:7},
+    {n:'Macacão manga curta',t:'e',s:'comprado',q:1,pu:0,obs:'0-3m',ref_min:2,ref_ideal:4},
+    {n:'Short',t:'o',s:'comprado',q:10,pu:0,obs:'0-3m',ref_min:0,ref_ideal:3},
+    {n:'Blusa manga longa',t:'e',s:'comprado',q:1,pu:0,obs:'0-3m',ref_min:3,ref_ideal:5},
+    {n:'Blusa manga curta',t:'e',s:'comprado',q:3,pu:0,obs:'0-3m',ref_min:2,ref_ideal:4},
+    {n:'Casaco',t:'e',s:'pendente',q:0,pu:0,obs:'0-3m — urgente para agosto',ref_min:2,ref_ideal:3},
+  ],
+  roupas_06:[
+    {n:'Body manga curta',t:'e',s:'comprado',q:3,pu:0,obs:'3-6m',ref_min:6,ref_ideal:10},
+    {n:'Body manga longa',t:'e',s:'comprado',q:1,pu:0,obs:'3-6m',ref_min:4,ref_ideal:8},
+    {n:'Calça',t:'e',s:'comprado',q:2,pu:0,obs:'3-6m',ref_min:4,ref_ideal:6},
+    {n:'Macacão manga longa',t:'e',s:'comprado',q:2,pu:0,obs:'3-6m',ref_min:3,ref_ideal:5},
+    {n:'Macacão manga curta',t:'e',s:'comprado',q:3,pu:0,obs:'3-6m',ref_min:2,ref_ideal:4},
+    {n:'Blusa manga curta',t:'e',s:'comprado',q:1,pu:0,obs:'3-6m',ref_min:2,ref_ideal:4},
+    {n:'Blusa manga longa',t:'e',s:'comprado',q:2,pu:0,obs:'3-6m',ref_min:2,ref_ideal:4},
+    {n:'Casaco',t:'e',s:'pendente',q:0,pu:0,obs:'3-6m',ref_min:1,ref_ideal:2},
+  ],
+  roupas_09:[
+    {n:'Body manga longa',t:'e',s:'pendente',q:0,pu:0,obs:'6-9m — não listado',ref_min:4,ref_ideal:7},
+    {n:'Body manga curta',t:'e',s:'pendente',q:0,pu:0,obs:'6-9m — não listado',ref_min:4,ref_ideal:7},
+    {n:'Calça',t:'e',s:'pendente',q:0,pu:0,obs:'6-9m — não listado',ref_min:3,ref_ideal:5},
+    {n:'Macacão manga longa',t:'e',s:'comprado',q:4,pu:0,obs:'6-9m',ref_min:3,ref_ideal:5},
+    {n:'Macacão manga curta',t:'e',s:'comprado',q:10,pu:0,obs:'6-9m',ref_min:3,ref_ideal:5},
+    {n:'Short',t:'o',s:'comprado',q:1,pu:0,obs:'6-9m',ref_min:0,ref_ideal:3},
+    {n:'Blusa manga longa',t:'e',s:'comprado',q:1,pu:0,obs:'6-9m',ref_min:2,ref_ideal:4},
+    {n:'Blusa manga curta',t:'e',s:'pendente',q:0,pu:0,obs:'6-9m — não listado',ref_min:2,ref_ideal:4},
+    {n:'Casaco',t:'e',s:'comprado',q:2,pu:0,obs:'6-9m',ref_min:1,ref_ideal:2},
+  ],
+  roupas_12:[
+    {n:'Macacão manga longa',t:'e',s:'comprado',q:1,pu:0,obs:'12m',ref_min:2,ref_ideal:4},
+    {n:'Calça',t:'e',s:'comprado',q:2,pu:0,obs:'12m',ref_min:3,ref_ideal:5},
+    {n:'Camisa manga longa (tecido)',t:'e',s:'comprado',q:2,pu:0,obs:'12m',ref_min:2,ref_ideal:3},
+  ],
+  tecido:[
+    {n:'Pano de ombro',t:'e',s:'comprado',q:8,pu:0,obs:'',ref_min:6,ref_ideal:10},
+    {n:'Pano de boca / fralda de pano',t:'e',s:'comprado',q:5,pu:0,obs:'',ref_min:6,ref_ideal:12},
+    {n:'Babador',t:'e',s:'comprado',q:3,pu:0,obs:'',ref_min:4,ref_ideal:8},
+    {n:'Touca / gorro',t:'e',s:'comprado',q:5,pu:0,obs:'Agosto SP',ref_min:3,ref_ideal:5},
+    {n:'Meia (pares)',t:'e',s:'comprado',q:10,pu:0,obs:'',ref_min:6,ref_ideal:10},
+    {n:'Luva anti-arranhão',t:'e',s:'comprado',q:3,pu:0,obs:'',ref_min:2,ref_ideal:4},
+    {n:'Toalha de banho c/ capuz',t:'e',s:'comprado',q:6,pu:0,obs:'',ref_min:3,ref_ideal:5},
+    {n:'Toalha felpuda de boca',t:'e',s:'comprado',q:7,pu:0,obs:'',ref_min:4,ref_ideal:8},
+    {n:'Manta',t:'e',s:'comprado',q:3,pu:0,obs:'',ref_min:2,ref_ideal:4},
+    {n:'Fraldas descartáveis RN (pct)',t:'e',s:'pendente',q:0,pu:0,obs:'',ref_min:2,ref_ideal:3},
+    {n:'Fraldas tam. P (pct)',t:'e',s:'pendente',q:0,pu:0,obs:'',ref_min:3,ref_ideal:5},
+    {n:'Lenços umedecidos (pct)',t:'e',s:'pendente',q:0,pu:0,obs:'',ref_min:4,ref_ideal:6},
+  ],
+  quarto:[
+    {n:'Berço/mini berço',t:'e',s:'pendente',q:1,pu:0,obs:'Verificar do 1º filho',ref_min:0,ref_ideal:0},
+    {n:'Colchão para berço',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Kit berço (lençol, capa)',t:'e',s:'pendente',q:0,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Moisés',t:'r',s:'reaproveitado',q:1,pu:0,obs:'Reaproveitado do 1º filho',ref_min:0,ref_ideal:0},
+    {n:'Babá eletrônica',t:'o',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Umidificador de ar',t:'e',s:'pendente',q:1,pu:0,obs:'SP — ar seco',ref_min:0,ref_ideal:0},
+    {n:'Trocador',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Abajur/luminária',t:'o',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+  ],
+  higiene:[
+    {n:'Banheira de bebê',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Termômetro digital',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Aspirador nasal',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Cortador de unhas bebê',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Algodão hidrófilo',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Pomada para assadura',t:'e',s:'pendente',q:2,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Shampoo e sabonete bebê',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Tapete antiderrapante',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+  ],
+  alimentacao:[
+    {n:'Bomba Medela',t:'r',s:'reaproveitado',q:1,pu:0,obs:'Reaproveitada',ref_min:0,ref_ideal:0},
+    {n:'Mamadeiras',t:'e',s:'pendente',q:3,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Esterilizador',t:'o',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Escova para mamadeiras',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Copos armazenamento de leite',t:'e',s:'pendente',q:6,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Almofada de amamentação',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Chupetas (fase 1)',t:'o',s:'pendente',q:2,pu:0,obs:'',ref_min:0,ref_ideal:0},
+  ],
+  passeio:[
+    {n:'Carrinho de bebê',t:'r',s:'reaproveitado',q:1,pu:0,obs:'Reaproveitado',ref_min:0,ref_ideal:0},
+    {n:'Cadeirinha de bebê (carro)',t:'r',s:'reaproveitado',q:1,pu:0,obs:'Verificar validade',ref_min:0,ref_ideal:0},
+    {n:'Bebê conforto (RN)',t:'e',s:'pendente',q:1,pu:0,obs:'Até ~13kg',ref_min:0,ref_ideal:0},
+    {n:'Bolsa maternidade',t:'e',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Trocador portátil',t:'o',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+    {n:'Sling / canguru',t:'o',s:'pendente',q:1,pu:0,obs:'',ref_min:0,ref_ideal:0},
+  ],
+  documentos:[
+    {n:'Documentação nascimento',t:'e',s:'pendente',q:1,pu:0,obs:'DNV→RN→CPF',ref_min:0,ref_ideal:0},
+    {n:'Inclusão no plano de saúde',t:'e',s:'pendente',q:1,pu:0,obs:'30 dias',ref_min:0,ref_ideal:0},
+    {n:'Caderneta de vacinação',t:'e',s:'pendente',q:1,pu:0,obs:'Hospital fornece',ref_min:0,ref_ideal:0},
+    {n:'Teste do pezinho',t:'e',s:'pendente',q:1,pu:0,obs:'3-5 dias',ref_min:0,ref_ideal:0},
+    {n:'Teste da orelhinha',t:'e',s:'pendente',q:1,pu:0,obs:'Na maternidade',ref_min:0,ref_ideal:0},
+    {n:'Consulta neonatologista',t:'e',s:'pendente',q:1,pu:0,obs:'1ª semana',ref_min:0,ref_ideal:0},
+  ],
+};
+
+const PLANO_ONDAS=[
+  {id:'urgente',label:'Onda 1 — Urgente',prazo:'Comprar até maio 2026',
+    razao:'Essenciais para o nascimento em agosto: frio de SP e fase RN/0-3m sem cobertura.',
+    items:[
+      {key:'roupas_nb|Casaco',cat:'NB',pu:80,obs:'Prioridade máxima — agosto frio'},
+      {key:'roupas_03|Casaco',cat:'0-3m',pu:90,obs:'Primeira fase longa — urgente'},
+      {key:'roupas_03|Macacão manga longa',cat:'0-3m',pu:65,obs:'Mais usado no frio'},
+      {key:'roupas_nb|Blusa manga curta',cat:'NB',pu:40,obs:''},
+      {key:'roupas_06|Body manga longa',cat:'3-6m',pu:55,obs:''},
+      {key:'roupas_06|Body manga curta',cat:'3-6m',pu:45,obs:''},
+      {key:'passeio|Bebê conforto (RN)',cat:'Passeio',pu:600,obs:'Obrigatório para sair da maternidade'},
+      {key:'quarto|Berço/mini berço',cat:'Quarto',pu:800,obs:'Verificar se do 1º filho serve'},
+    ]},
+  {id:'normal',label:'Onda 2 — Importante',prazo:'Comprar até junho 2026',
+    razao:'Complementar roupas, acessórios de higiene e itens essenciais de quarto.',
+    items:[
+      {key:'roupas_06|Calça',cat:'3-6m',pu:45,obs:''},
+      {key:'roupas_06|Macacão manga longa',cat:'3-6m',pu:65,obs:''},
+      {key:'roupas_09|Body manga longa',cat:'6-9m',pu:55,obs:'Não listado'},
+      {key:'roupas_09|Body manga curta',cat:'6-9m',pu:45,obs:'Não listado'},
+      {key:'roupas_09|Calça',cat:'6-9m',pu:45,obs:'Não listado'},
+      {key:'roupas_03|Blusa manga longa',cat:'0-3m',pu:45,obs:''},
+      {key:'tecido|Pano de boca / fralda de pano',cat:'Tecido',pu:20,obs:''},
+      {key:'tecido|Babador',cat:'Tecido',pu:25,obs:''},
+      {key:'quarto|Colchão para berço',cat:'Quarto',pu:250,obs:''},
+      {key:'quarto|Kit berço (lençol, capa)',cat:'Quarto',pu:180,obs:'2 jogos no mínimo'},
+      {key:'quarto|Umidificador de ar',cat:'Quarto',pu:350,obs:'SP ar seco'},
+      {key:'higiene|Banheira de bebê',cat:'Higiene',pu:180,obs:''},
+      {key:'higiene|Termômetro digital',cat:'Higiene',pu:80,obs:''},
+      {key:'higiene|Aspirador nasal',cat:'Higiene',pu:120,obs:''},
+      {key:'higiene|Cortador de unhas bebê',cat:'Higiene',pu:35,obs:''},
+    ]},
+  {id:'planejar',label:'Onda 3 — Planejar',prazo:'Comprar em julho 2026',
+    razao:'Consumíveis e itens de alimentação — comprar próximo ao nascimento.',
+    items:[
+      {key:'tecido|Fraldas descartáveis RN (pct)',cat:'Tecido',pu:90,obs:'Perto do nascimento'},
+      {key:'tecido|Fraldas tam. P (pct)',cat:'Tecido',pu:95,obs:''},
+      {key:'tecido|Lenços umedecidos (pct)',cat:'Tecido',pu:30,obs:''},
+      {key:'alimentacao|Mamadeiras',cat:'Aliment.',pu:60,obs:'Mesmo se amamentar'},
+      {key:'alimentacao|Copos armazenamento de leite',cat:'Aliment.',pu:15,obs:''},
+      {key:'alimentacao|Almofada de amamentação',cat:'Aliment.',pu:200,obs:''},
+      {key:'passeio|Bolsa maternidade',cat:'Passeio',pu:300,obs:''},
+      {key:'quarto|Trocador',cat:'Quarto',pu:200,obs:''},
+      {key:'roupas_06|Casaco',cat:'3-6m',pu:90,obs:''},
+      {key:'roupas_nb|Macacão manga curta',cat:'NB',pu:55,obs:'Baixa prioridade'},
+    ]},
+];
+
+const EXCESSOS_PADRAO=[
+  {key:'roupas_03|Body manga curta',n:'Body manga curta 0-3m',tem:29,ideal:15},
+  {key:'roupas_03|Short',n:'Short 0-3m',tem:10,ideal:3},
+  {key:'roupas_09|Macacão manga curta',n:'Macacão manga curta 6-9m',tem:10,ideal:5},
+  {key:'roupas_nb|Body manga longa',n:'Body manga longa NB',tem:13,ideal:10},
+  {key:'tecido|Toalha de banho c/ capuz',n:'Toalha de banho com capuz',tem:6,ideal:5},
+];
+
+const STORAGE_KEY='enxoval_bebe_v3';
+const ORC_KEY='enxoval_orc_v3';
+const COMPRAS_KEY='enxoval_compras_v3';
+const LEGACY_KEYS=['enxoval_bebe_v1','enxoval_bebe_v2','enxoval_orc_v1','enxoval_orc_v2','enxoval_compras_v1','enxoval_compras_v2'];
+
+let data,orcamento,comprasCheck;
+
+// Sanitização separada para reuso (local cache E remote data)
+function sanitizeData(d){
+  CATS.forEach(c=>{if(!d[c.id])d[c.id]=JSON.parse(JSON.stringify(DEFAULT_DATA[c.id]||[]));});
+  CATS.forEach(c=>{
+    d[c.id].forEach(it=>{
+      if(typeof it.q!=='number'||isNaN(it.q))it.q=0;
+      if(typeof it.pu!=='number'||isNaN(it.pu))it.pu=0;
+      if(typeof it.ref_min!=='number')it.ref_min=0;
+      if(typeof it.ref_ideal!=='number')it.ref_ideal=0;
+      if(typeof it.n!=='string')it.n='';
+      if(typeof it.obs!=='string')it.obs='';
+      if(!['e','o','r'].includes(it.t))it.t='e';
+      if(!['comprado','reaproveitado','pendente','dispensável'].includes(it.s))it.s='pendente';
+      if(it.s==='pendente' && it.q>0)it.s='comprado';
+    });
+  });
+  return d;
+}
+
+function loadData(){
+  // Limpa chaves antigas de versões anteriores
+  try{LEGACY_KEYS.forEach(k=>{if(localStorage.getItem(k)!==null)localStorage.removeItem(k);});}catch(e){}
+  try{
+    const raw=localStorage.getItem(STORAGE_KEY);
+    data=raw?JSON.parse(raw):JSON.parse(JSON.stringify(DEFAULT_DATA));
+    sanitizeData(data);
+  }catch(e){data=JSON.parse(JSON.stringify(DEFAULT_DATA));}
+  orcamento=+(localStorage.getItem(ORC_KEY)||5000);
+  const orcEl=document.getElementById('orc');
+  if(orcEl)orcEl.value=orcamento;
+  try{comprasCheck=JSON.parse(localStorage.getItem(COMPRAS_KEY)||'{}');}catch(e){comprasCheck={};}
+}
+
+// Estado de sincronização
+let syncState='offline';     // synced | saving | offline | error
+let saveTimer=null;
+let lastRemoteWrite=0;       // timestamp do último write que enviamos (para ignorar echo)
+let suppressRemoteSync=false; // true quando estamos aplicando dados remotos (não devemos disparar saveData)
+
+function setSyncStatus(state, text){
+  syncState=state;
+  const dot=document.getElementById('sync-dot');
+  const txt=document.getElementById('sync-text');
+  if(!dot||!txt)return;
+  dot.classList.remove('synced','saving','offline','error');
+  if(state==='synced'){dot.classList.add('synced');txt.textContent=text||'Sincronizado';}
+  else if(state==='saving'){dot.classList.add('saving');txt.textContent=text||'Salvando...';}
+  else if(state==='offline'){dot.classList.add('offline');txt.textContent=text||'Offline';}
+  else if(state==='error'){dot.classList.add('error');txt.textContent=text||'Erro ao sincronizar';}
+}
+
+// saveData: chamado a cada alteração do usuário.
+// 1. Salva no localStorage imediatamente (cache offline)
+// 2. Atualiza UI imediatamente (já vê o reflexo)
+// 3. Agenda envio ao Firestore com debounce de 800ms
+function saveData(){
+  if(suppressRemoteSync){
+    // Estamos aplicando dados que vieram do Firestore — não devemos re-enviar
+    return;
+  }
+  // Cache local imediato
+  try{
+    localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+    const orcEl=document.getElementById('orc');
+    orcamento=+(orcEl?orcEl.value:5000)||0;
+    localStorage.setItem(ORC_KEY,String(orcamento));
+    localStorage.setItem(COMPRAS_KEY,JSON.stringify(comprasCheck));
+  }catch(e){}
+
+  // Agenda push remoto com debounce
+  if(!window.FB || !currentUser){
+    showToast('✓ Salvo localmente');
+    return;
+  }
+  setSyncStatus('saving','Salvando...');
+  if(saveTimer)clearTimeout(saveTimer);
+  saveTimer=setTimeout(()=>{flushSaveRemote();}, 800);
+}
+
+async function flushSaveRemote(){
+  if(!window.FB || !currentUser)return;
+  if(!navigator.onLine){setSyncStatus('offline','Offline — será sincronizado quando voltar');return;}
+  try{
+    const orcEl=document.getElementById('orc');
+    const payload={
+      data,
+      orcamento: +(orcEl?orcEl.value:5000)||0,
+      comprasCheck,
+      _ts: Date.now(),
+      _by: currentUser.email||''
+    };
+    lastRemoteWrite=payload._ts;
+    await window.FB.setDoc(window.FB.DOC_REF, payload);
+    setSyncStatus('synced','Sincronizado');
+    showToast('✓ Salvo');
+  }catch(err){
+    console.error('Erro ao salvar no Firestore:', err);
+    setSyncStatus('error','Erro ao sincronizar');
+    showToast('⚠ Erro de sincronização');
+  }
+}
+
+// applyRemoteData: chamado pelo onSnapshot quando dados mudam no servidor
+function applyRemoteData(remote){
+  if(!remote)return;
+  // Ignora echo do nosso próprio write
+  if(remote._ts && remote._ts===lastRemoteWrite)return;
+  suppressRemoteSync=true;
+  try{
+    if(remote.data){
+      data=remote.data;
+      sanitizeData(data);
+    }
+    if(typeof remote.orcamento==='number'){
+      const orcEl=document.getElementById('orc');
+      if(orcEl)orcEl.value=remote.orcamento;
+      orcamento=remote.orcamento;
+    }
+    if(remote.comprasCheck&&typeof remote.comprasCheck==='object'){
+      comprasCheck=remote.comprasCheck;
+    }
+    // Persiste no cache local
+    try{
+      localStorage.setItem(STORAGE_KEY,JSON.stringify(data));
+      localStorage.setItem(ORC_KEY,String(orcamento));
+      localStorage.setItem(COMPRAS_KEY,JSON.stringify(comprasCheck));
+    }catch(e){}
+    // Re-renderiza tudo
+    renderAll();renderSummary();
+    const activeTab=document.querySelector('.tab.active');
+    if(activeTab){
+      const t=activeTab.dataset.tab;
+      if(t==='resumo')renderResumo();
+      if(t==='compras')renderCompras();
+    }
+    setSyncStatus('synced','Atualizado por '+(remote._by||'outro dispositivo'));
+    setTimeout(()=>setSyncStatus('synced','Sincronizado'),2500);
+  }finally{
+    suppressRemoteSync=false;
+  }
+}
+
+function resetParaPadrao(){
+  if(!confirm('Restaurar para os dados padrão? Isso vai apagar TODAS as alterações de TODOS que usam a página (você e sua esposa).\n\nAntes de continuar, considere usar "Baixar" para fazer um backup.'))return;
+  data=JSON.parse(JSON.stringify(DEFAULT_DATA));
+  comprasCheck={};
+  const orcEl=document.getElementById('orc');
+  if(orcEl)orcEl.value=5000;
+  saveData();
+  renderAll();renderSummary();
+  showToast('🔄 Restaurado para padrão');
+}
+
+let toastTimer;
+function showToast(msg){
+  const t=document.getElementById('toast');
+  if(!t)return;
+  t.textContent=msg;t.classList.add('show');
+  clearTimeout(toastTimer);
+  toastTimer=setTimeout(()=>t.classList.remove('show'),1400);
+}
+
+function switchTab(tab){
+  document.querySelectorAll('.tab').forEach(el=>el.classList.toggle('active',el.dataset.tab===tab));
+  document.querySelectorAll('.panel').forEach(el=>el.classList.toggle('active',el.id==='panel-'+tab));
+  if(tab==='compras')renderCompras();
+  if(tab==='resumo')renderResumo();
+  window.scrollTo({top:0,behavior:'smooth'});
+}
+
+function findItem(key){
+  const [cat,name]=key.split('|');
+  if(!data[cat])return null;
+  return data[cat].find(i=>i.n===name);
+}
+function qDisp(item){return(item.s==='comprado'||item.s==='reaproveitado')?(item.q||0):0;}
+function itemStatus(item){
+  if(!item.ref_ideal)return'na';
+  const q=qDisp(item);
+  const excess=Math.ceil(item.ref_ideal*1.3);
+  if(q>=excess)return'exc';
+  if(q>=item.ref_ideal)return'ok';
+  if(q>=item.ref_min)return'low';
+  return'pend';
+}
+function progColor(pct){if(pct>130)return'pg-red';if(pct>=100)return'pg-green';if(pct>=60)return'pg-amber';return'pg-red';}
+function pillInfo(st){
+  return({ok:{l:'✓ Ideal',c:'pill-ok'},exc:{l:'⚠ Excesso',c:'pill-exc'},
+    pend:{l:'↓ Insuficiente',c:'pill-pend'},low:{l:'~ No mínimo',c:'pill-low'},
+    na:{l:'—',c:'pill-na'}})[st]||{l:'—',c:'pill-na'};
+}
+function statusClass(s){
+  return({comprado:'s-comprado',reaproveitado:'s-reaproveitado',pendente:'s-pendente','dispensável':'s-dispensavel'})[s]||'s-pendente';
+}
+function escapeHtml(s){return String(s||'').replace(/[&<>"']/g,c=>({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c]);}
+
+function setVal(cat,i,field,val){data[cat][i][field]=val;saveData();renderSummary();renderSecBadges(cat);}
+function setStatus(cat,i,el){data[cat][i].s=el.value;el.className='status-sel '+statusClass(el.value);saveData();renderSec(cat);renderSummary();}
+function cycleTipo(cat,i,el){
+  const order=['e','o','r'];const cur=data[cat][i].t;
+  data[cat][i].t=order[(order.indexOf(cur)+1)%3];
+  el.className='tipo-tag tipo-'+data[cat][i].t;
+  el.textContent=({e:'Essencial',o:'Opcional',r:'Reaproveitar'})[data[cat][i].t];
+  saveData();
+}
+function qtyAdd(cat,i,d){
+  const it=data[cat][i];
+  const newQ=Math.max(0,(it.q||0)+d);
+  it.q=newQ;
+  // Se está pendente e usuário aumentou para >0, marca como comprado automaticamente
+  // (comportamento esperado: clicar em + significa "estou adquirindo agora")
+  if(d>0 && it.s==='pendente' && newQ>0){
+    it.s='comprado';
+  }
+  // Se zerou a quantidade e estava comprado, volta para pendente
+  if(newQ===0 && it.s==='comprado'){
+    it.s='pendente';
+  }
+  saveData();renderSec(cat);renderSummary();
+}
+function delItem(cat,i){
+  if(!confirm('Remover este item?'))return;
+  data[cat].splice(i,1);saveData();renderSec(cat);renderSummary();
+}
+function defineRef(cat,i){
+  const item=data[cat][i];
+  const minStr=prompt('Quantidade mínima recomendada para "'+item.n+'":','2');
+  if(minStr===null)return;
+  const min=Math.max(0,parseInt(minStr)||0);
+  const idealStr=prompt('Quantidade ideal para "'+item.n+'":',String(Math.max(min,3)));
+  if(idealStr===null)return;
+  const ideal=Math.max(min,parseInt(idealStr)||min);
+  item.ref_min=min;
+  item.ref_ideal=ideal;
+  saveData();renderSec(cat);renderSummary();
+}
+function addItem(cat){
+  // Item começa com q:0 e s:'pendente' para estado consistente.
+  // Usuário usa botão + para incrementar (que vai mudar para 'comprado' automaticamente).
+  data[cat].push({n:'Novo item',t:'e',s:'pendente',q:0,pu:0,obs:'',ref_min:0,ref_ideal:0});
+  saveData();renderSec(cat);renderSummary();
+  setTimeout(()=>{
+    const cards=document.querySelectorAll('#items-'+cat+' .item-card');
+    if(cards.length){
+      const last=cards[cards.length-1];
+      last.scrollIntoView({behavior:'smooth',block:'center'});
+      const inp=last.querySelector('.item-name-inp');
+      if(inp){inp.focus();inp.select();}
+    }
+  },100);
+}
+
+function itemCardHTML(catId,i,item,showRef){
+  const q=qDisp(item);
+  const tot=(item.q||0)*(item.pu||0);
+  let refBlock='';
+  if(showRef&&item.ref_ideal>0){
+    const pct=Math.min(150,Math.round((q/item.ref_ideal)*100));
+    const st=itemStatus(item);
+    const p=pillInfo(st);
+    refBlock='<div class="ref-block">'
+      +'<div class="ref-numbers">'
+        +'<div class="ref-num"><span class="ref-num-lbl">Mín</span><input type="number" class="ref-num-inp" value="'+item.ref_min+'" min="0" inputmode="numeric" onchange="setVal(\''+catId+'\','+i+',\'ref_min\',+this.value);renderSec(\''+catId+'\');renderSummary()"></div>'
+        +'<div class="ref-num"><span class="ref-num-lbl">Ideal</span><input type="number" class="ref-num-inp" value="'+item.ref_ideal+'" min="0" inputmode="numeric" onchange="setVal(\''+catId+'\','+i+',\'ref_ideal\',+this.value);renderSec(\''+catId+'\');renderSummary()"></div>'
+        +'<div class="ref-num"><span class="ref-num-lbl">Tem</span><span class="ref-num-val '+(q>=item.ref_ideal?'num-ok':q>=item.ref_min?'num-warn':'num-red')+'">'+q+'</span></div>'
+        +'<span class="pill '+p.c+'">'+p.l+'</span>'
+      +'</div>'
+      +'<div class="prog-track"><div class="prog-fill '+progColor(pct)+'" style="width:'+Math.min(100,pct)+'%"></div></div>'
+      +'<div class="prog-lbl"><span>Progresso</span><span>'+pct+'%</span></div>'
+    +'</div>';
+  } else if(showRef){
+    // Item sem referência: oferecer botão para definir
+    refBlock='<div class="ref-block ref-block-empty">'
+      +'<button class="ref-define-btn" onclick="defineRef(\''+catId+'\','+i+')">+ definir mínimo e ideal de quantidade</button>'
+    +'</div>';
+  }
+  const totLine=(item.pu>0||item.q>0)
+    ?'<div class="total-line"><span class="total-line-lbl">Total deste item</span><span class="total-line-val">'+(tot>0?'R$ '+tot.toLocaleString('pt-BR'):'—')+'</span></div>'
+    :'';
+
+  return '<div class="item-card">'
+    +'<div class="item-top">'
+      +'<div class="item-name-row"><input type="text" class="item-name-inp" value="'+escapeHtml(item.n)+'" onchange="setVal(\''+catId+'\','+i+',\'n\',this.value)"></div>'
+      +'<button class="del-btn" onclick="delItem(\''+catId+'\','+i+')" title="Remover">✕</button>'
+    +'</div>'
+    +'<div class="item-meta">'
+      +'<select class="status-sel '+statusClass(item.s)+'" onchange="setStatus(\''+catId+'\','+i+',this)">'
+        +'<option value="pendente" '+(item.s==='pendente'?'selected':'')+'>⏳ Pendente</option>'
+        +'<option value="comprado" '+(item.s==='comprado'?'selected':'')+'>✅ Comprado</option>'
+        +'<option value="reaproveitado" '+(item.s==='reaproveitado'?'selected':'')+'>♻️ Reaproveitado</option>'
+        +'<option value="dispensável" '+(item.s==='dispensável'?'selected':'')+'>— Dispensável</option>'
+      +'</select>'
+      +'<span class="tipo-tag tipo-'+item.t+'" onclick="cycleTipo(\''+catId+'\','+i+',this)">'+({e:'Essencial',o:'Opcional',r:'Reaproveitar'})[item.t]+'</span>'
+    +'</div>'
+    +'<div class="item-row">'
+      +'<div class="field"><span class="field-label">Quantidade</span>'
+        +'<span class="qty-cell">'
+          +'<button class="qty-btn" onclick="qtyAdd(\''+catId+'\','+i+',-1)">−</button>'
+          +'<span class="qty-val">'+(item.q||0)+'</span>'
+          +'<button class="qty-btn" onclick="qtyAdd(\''+catId+'\','+i+',1)">+</button>'
+        +'</span>'
+      +'</div>'
+      +'<div class="field"><span class="field-label">R$ unit.</span>'
+        +'<input type="number" class="inp-num" value="'+(item.pu||0)+'" min="0" inputmode="decimal" onchange="setVal(\''+catId+'\','+i+',\'pu\',+this.value)">'
+      +'</div>'
+      +'<div class="field" style="grid-column:span 2"><span class="field-label">Observação</span>'
+        +'<input type="text" class="inp-text" value="'+escapeHtml(item.obs||'')+'" placeholder="—" onchange="setVal(\''+catId+'\','+i+',\'obs\',this.value)">'
+      +'</div>'
+    +'</div>'
+    +refBlock
+    +totLine
+  +'</div>';
+}
+
+function secBadgesHTML(catId){
+  const cat=CATS.find(c=>c.id===catId);
+  if(!cat.showRef){
+    const totalComp=data[catId].filter(x=>x.s==='comprado'||x.s==='reaproveitado').length;
+    const totalItens=data[catId].length;
+    return'<span class="sb sb-ok">'+totalComp+'/'+totalItens+'</span>';
+  }
+  let ok=0,exc=0,pend=0;
+  data[catId].forEach(item=>{
+    if(!item.ref_ideal)return;
+    const st=itemStatus(item);
+    if(st==='ok'||st==='low')ok++;
+    else if(st==='exc')exc++;
+    else pend++;
+  });
+  let h='';
+  if(ok)h+='<span class="sb sb-ok">✓ '+ok+'</span>';
+  if(exc)h+='<span class="sb sb-exc">⚠ '+exc+'</span>';
+  if(pend)h+='<span class="sb sb-pend">↓ '+pend+'</span>';
+  return h;
+}
+
+function renderSecBadges(catId){
+  const el=document.getElementById('badges-'+catId);
+  if(el)el.innerHTML=secBadgesHTML(catId);
+}
+
+function renderSec(catId){
+  const cat=CATS.find(c=>c.id===catId);
+  const container=document.getElementById('items-'+catId);
+  if(!container)return;
+  container.innerHTML=data[catId].map((it,i)=>itemCardHTML(catId,i,it,cat.showRef)).join('');
+  renderSecBadges(catId);
+}
+
+const collapsed={};
+function toggleSec(id){
+  collapsed[id]=!collapsed[id];
+  const body=document.getElementById('body-'+id);
+  const tog=document.getElementById('tog-'+id);
+  body.classList.toggle('open',!collapsed[id]);
+  tog.classList.toggle('open',!collapsed[id]);
+}
+
+function renderAll(){
+  const wrap=document.getElementById('sec-container');
+  wrap.innerHTML=CATS.map(cat=>{
+    const isOpen=!collapsed[cat.id];
+    const items=data[cat.id].map((it,i)=>itemCardHTML(cat.id,i,it,cat.showRef)).join('');
+    return'<div class="section">'
+      +'<div class="sec-head" onclick="toggleSec(\''+cat.id+'\')">'
+        +'<div class="sec-title"><span class="sec-emoji">'+cat.icon+'</span><span class="sec-name">'+cat.label+'</span><span class="sec-badges" id="badges-'+cat.id+'">'+secBadgesHTML(cat.id)+'</span></div>'
+        +'<span class="sec-toggle '+(isOpen?'open':'')+'" id="tog-'+cat.id+'">▼</span>'
+      +'</div>'
+      +'<div class="sec-body '+(isOpen?'open':'')+'" id="body-'+cat.id+'">'
+        +'<div class="items-list" id="items-'+cat.id+'">'+items+'</div>'
+        +'<button class="add-btn" onclick="addItem(\''+cat.id+'\')">+ adicionar item</button>'
+      +'</div>'
+    +'</div>';
+  }).join('');
+}
+
+function renderSummary(){
+  let total=0,gasto=0,pendEss=0,pecas=0,exc=0,comprados=0,totalItens=0;
+  const roupasCats=['roupas_nb','roupas_03','roupas_06','roupas_09','roupas_12','tecido'];
+  CATS.forEach(cat=>{
+    data[cat.id].forEach(item=>{
+      totalItens++;
+      const v=(item.q||0)*(item.pu||0);
+      total+=v;
+      if(item.s==='comprado'){gasto+=v;comprados++;}
+      if(item.s==='reaproveitado')comprados++;
+      if(item.s==='pendente'&&item.t==='e')pendEss+=v;
+      if(item.s==='comprado'&&roupasCats.includes(cat.id))pecas+=item.q||0;
+      if(cat.showRef&&item.ref_ideal>0){
+        const st=itemStatus(item);
+        if(st==='exc')exc++;
+      }
+    });
+  });
+  const orc=+(document.getElementById('orc').value)||0;
+  const pct=orc>0?Math.min(100,Math.round((gasto/orc)*100)):0;
+  document.getElementById('orc-fill').style.width=pct+'%';
+  document.getElementById('orc-pct').textContent=pct+'%';
+
+  document.getElementById('summary-grid').innerHTML=[
+    {c:'c-mint',l:'Total estimado',v:total>0?'R$ '+total.toLocaleString('pt-BR'):'R$ 0',s:'com preços'},
+    {c:'c-sky',l:'Já gasto',v:gasto>0?'R$ '+gasto.toLocaleString('pt-BR'):'R$ 0',s:'comprados'},
+    {c:'c-butter',l:'A comprar',v:pendEss>0?'R$ '+pendEss.toLocaleString('pt-BR'):'R$ 0',s:'essenciais'},
+    {c:'c-rose',l:'Peças de roupa',v:pecas,s:'total em casa'},
+    {c:'c-coral',l:'Em excesso',v:exc,s:'acima do ideal'},
+    {c:'c-lilac',l:'Progresso',v:comprados+'/'+totalItens,s:Math.round(comprados/totalItens*100)+'% feito'},
+  ].map(c=>'<div class="summary-card '+c.c+'"><div class="sc-label">'+c.l+'</div><div class="sc-value">'+c.v+'</div><div class="sc-sub">'+c.s+'</div></div>').join('');
+}
+
+function renderCompras(){
+  let totalGastoOndas=0,itensFaltam=0,itensAdequados=0;
+  const ondasHTML=PLANO_ONDAS.map((onda,idx)=>{
+    let ondaCost=0;
+    const rowsHTML=onda.items.map(pi=>{
+      const it=findItem(pi.key);
+      const tem=it?qDisp(it):0;
+      const ideal=it?(it.ref_ideal||1):1;
+      const min_=it?(it.ref_min||0):0;
+      const falta=Math.max(0,ideal-tem);
+      const st=it?itemStatus(it):'pend';
+      const isDone=!!comprasCheck[pi.key];
+      const isAdequate=(st==='ok'||st==='exc'||st==='low');
+      const subtotal=isDone?0:falta*pi.pu;
+      if(!isDone)ondaCost+=subtotal;
+      if(isAdequate)itensAdequados++;else itensFaltam++;
+      const name=it?it.n:pi.key.split('|')[1];
+      const rowClass=isDone?'done':(isAdequate?'adequate':'');
+      const badge=isAdequate?'<span class="adequate-badge">✓ ideal</span>':'';
+      const obsText=pi.obs||(it?it.obs:'')||'';
+
+      return'<div class="plano-item '+rowClass+'">'
+        +'<div class="plano-item-head">'
+          +'<input type="checkbox" class="pi-chk" '+(isDone?'checked':'')+' onchange="togglePlano(\''+pi.key+'\',this)">'
+          +'<div class="pi-main">'
+            +'<div class="pi-name"><span class="cat-pill">'+pi.cat+'</span>'+escapeHtml(name)+badge+'</div>'
+            +'<div class="pi-sub">'+(obsText?escapeHtml(obsText)+' · ':'')+'tem '+tem+' · mín '+min_+' · ideal '+ideal+'</div>'
+          +'</div>'
+        +'</div>'
+        +'<div class="plano-item-grid">'
+          +'<div class="pg-field"><span class="pg-lbl">Tem</span><span class="pg-val">'+tem+'</span></div>'
+          +'<div class="pg-field"><span class="pg-lbl">Falta</span><span class="pg-val '+(falta>0&&!isAdequate?'num-red':'num-ok')+'">'+(falta>0&&!isAdequate?'+'+falta:'✓')+'</span></div>'
+          +'<div class="pg-field"><span class="pg-lbl">R$ un.</span><input type="number" class="pu-inp" value="'+pi.pu+'" min="0" inputmode="decimal" onchange="setPlanoPU(\''+pi.key+'\',+this.value)"></div>'
+          +'<div class="pg-field" style="grid-column:span 3"><span class="pg-lbl">Subtotal estimado</span><span class="pg-val '+(subtotal>0?'num-warn':'')+'">'+(subtotal>0?'R$ '+subtotal.toLocaleString('pt-BR'):'—')+'</span></div>'
+        +'</div>'
+      +'</div>';
+    }).join('');
+    totalGastoOndas+=ondaCost;
+
+    return'<div class="onda onda-'+(idx+1)+'">'
+      +'<div class="onda-head">'
+        +'<div class="onda-title"><span class="onda-label">'+onda.label+'</span><span class="onda-tag ot-'+(idx+1)+'">'+onda.prazo+'</span></div>'
+        +'<div class="onda-sub">'+onda.razao+'</div>'
+        +'<div class="onda-total">Estimativa pendente: R$ '+ondaCost.toLocaleString('pt-BR')+'</div>'
+      +'</div>'
+      +'<div class="plano-items">'+rowsHTML+'</div>'
+      +'<div class="onda-total-row"><span>Total da onda</span><span>R$ '+ondaCost.toLocaleString('pt-BR')+'</span></div>'
+    +'</div>';
+  }).join('');
+
+  document.getElementById('ondas-container').innerHTML=ondasHTML;
+
+  document.getElementById('compras-summary').innerHTML=[
+    {c:'c-rose',l:'A gastar',v:'R$ '+totalGastoOndas.toLocaleString('pt-BR'),s:'ondas pendentes'},
+    {c:'c-mint',l:'Adequados',v:itensAdequados,s:'qtd. ideal'},
+    {c:'c-butter',l:'A comprar',v:itensFaltam,s:'abaixo do ideal'},
+    {c:'c-sky',l:'Ondas',v:3,s:'maio·junho·julho'},
+  ].map(c=>'<div class="summary-card '+c.c+'"><div class="sc-label">'+c.l+'</div><div class="sc-value">'+c.v+'</div><div class="sc-sub">'+c.s+'</div></div>').join('');
+
+  document.getElementById('excess-list').innerHTML=EXCESSOS_PADRAO.map(e=>{
+    const it=findItem(e.key);
+    const tem=it?qDisp(it):e.tem;
+    const diff=tem-e.ideal;
+    if(diff<=0)return'<div class="excess-item"><span>✓ '+e.n+' — ajustado</span><span class="excess-tag" style="background:var(--mint-bg);color:#4A7A66">ok</span></div>';
+    return'<div class="excess-item"><span>'+e.n+' — tem <strong>'+tem+'</strong>, ideal <strong>'+e.ideal+'</strong></span><span class="excess-tag">'+diff+' acima</span></div>';
+  }).join('');
+}
+
+function togglePlano(key,el){comprasCheck[key]=el.checked;saveData();renderCompras();}
+function setPlanoPU(key,val){
+  for(const onda of PLANO_ONDAS){
+    const it=onda.items.find(i=>i.key===key);
+    if(it){it.pu=val;break;}
+  }
+  renderCompras();
+}
+
+function exportar(){
+  const payload={data,orcamento:+document.getElementById('orc').value,comprasCheck,exported:new Date().toISOString()};
+  const blob=new Blob([JSON.stringify(payload,null,2)],{type:'application/json'});
+  const a=document.createElement('a');
+  a.href=URL.createObjectURL(blob);
+  a.download='enxoval-bebe-'+new Date().toISOString().slice(0,10)+'.json';
+  a.click();
+  showToast('📥 Exportado');
+}
+function importarClick(){document.getElementById('import-file').click();}
+function importar(ev){
+  const file=ev.target.files[0];if(!file)return;
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const payload=JSON.parse(e.target.result);
+      if(payload.data)data=payload.data;
+      if(payload.orcamento){document.getElementById('orc').value=payload.orcamento;}
+      if(payload.comprasCheck)comprasCheck=payload.comprasCheck;
+      saveData();renderAll();renderSummary();
+      showToast('📤 Importado');
+    }catch(err){alert('Erro ao importar');}
+  };
+  reader.readAsText(file);
+  ev.target.value='';
+}
+function compartilhar(){
+  const texto='Enxoval do Nosso Bebê 🧸\n\nMontei uma página pra acompanhar o enxoval. 💕\n\nAbra o arquivo enxoval-bebe.html no navegador.';
+  if(navigator.share){navigator.share({title:'Enxoval do Bebê',text:texto}).catch(()=>{});}
+  else if(navigator.clipboard){navigator.clipboard.writeText(texto);showToast('📋 Copiado');}
+  else{alert(texto);}
+}
+function imprimir(){window.print();}
+
+const FILTERS={cat:'all',status:'all',situacao:'all',tipo:'all'};
+const STATUS_LABEL={comprado:'✅ Comprado',reaproveitado:'♻️ Reaproveitado',pendente:'⏳ Pendente','dispensável':'— Dispensável'};
+const STATUS_PILL={comprado:{bg:'var(--mint-bg)',c:'#4A7A66'},reaproveitado:{bg:'var(--sky-bg)',c:'#3A6B8F'},pendente:{bg:'var(--butter-bg)',c:'#8B6F2A'},'dispensável':{bg:'var(--bg-alt)',c:'var(--ink-light)'}};
+const TIPO_LABEL={e:'Essencial',o:'Opcional',r:'Reaproveitar'};
+const TIPO_PILL={e:{bg:'var(--mint-bg)',c:'#4A7A66'},o:{bg:'var(--butter-bg)',c:'#8B6F2A'},r:{bg:'var(--sky-bg)',c:'#3A6B8F'}};
+
+function initResumoFilters(){
+  const group=document.getElementById('f-cat-group');
+  if(!group||group.dataset.ready)return;
+  let html='<button class="chip" data-filter="cat" data-value="all" onclick="toggleChip(this)">Todas</button>';
+  CATS.forEach(c=>{
+    html+='<button class="chip" data-filter="cat" data-value="'+c.id+'" onclick="toggleChip(this)">'+c.icon+' '+escapeHtml(c.label.replace('Roupas — ','').replace(' e acessórios','').replace(' e sono','').replace(' e saúde','').replace(' e transporte',''))+'</button>';
+  });
+  group.innerHTML=html;
+  group.dataset.ready='1';
+  document.querySelectorAll('.chip[data-filter][data-value="all"]').forEach(c=>c.classList.add('active'));
+}
+
+function toggleChip(el){
+  const filter=el.dataset.filter;
+  const value=el.dataset.value;
+  document.querySelectorAll('.chip[data-filter="'+filter+'"]').forEach(c=>c.classList.remove('active'));
+  el.classList.add('active');
+  FILTERS[filter]=value;
+  renderResumo();
+}
+
+function clearFilters(){
+  FILTERS.cat='all';FILTERS.status='all';FILTERS.situacao='all';FILTERS.tipo='all';
+  document.querySelectorAll('.chip[data-filter]').forEach(c=>c.classList.toggle('active',c.dataset.value==='all'));
+  const search=document.getElementById('f-search');if(search)search.value='';
+  const sort=document.getElementById('f-sort');if(sort)sort.value='categoria';
+  renderResumo();
+}
+
+function collectAllItems(){
+  const out=[];
+  CATS.forEach(cat=>{
+    data[cat.id].forEach((item,i)=>{
+      out.push({
+        cat:cat.id,catLabel:cat.label,catIcon:cat.icon,catShowRef:cat.showRef,
+        idx:i,item:item,
+      });
+    });
+  });
+  return out;
+}
+
+function matchFilter(entry){
+  const {item,cat,catShowRef}=entry;
+  const searchEl=document.getElementById('f-search');
+  const search=searchEl?searchEl.value.trim().toLowerCase():'';
+  if(search && !item.n.toLowerCase().includes(search) && !(item.obs||'').toLowerCase().includes(search))return false;
+  if(FILTERS.cat!=='all' && FILTERS.cat!==cat)return false;
+  if(FILTERS.status!=='all' && FILTERS.status!==item.s)return false;
+  if(FILTERS.tipo!=='all' && FILTERS.tipo!==item.t)return false;
+  if(FILTERS.situacao!=='all'){
+    if(!catShowRef||!item.ref_ideal)return false;
+    if(FILTERS.situacao!==itemStatus(item))return false;
+  }
+  return true;
+}
+
+function sortEntries(entries){
+  const sort=document.getElementById('f-sort');
+  const mode=sort?sort.value:'categoria';
+  const catOrder={};CATS.forEach((c,i)=>catOrder[c.id]=i);
+  const stMap={ok:0,low:1,exc:2,pend:3,na:4};
+  const arr=entries.slice();
+  switch(mode){
+    case 'nome':arr.sort((a,b)=>a.item.n.localeCompare(b.item.n,'pt-BR'));break;
+    case 'nome-desc':arr.sort((a,b)=>b.item.n.localeCompare(a.item.n,'pt-BR'));break;
+    case 'falta-desc':arr.sort((a,b)=>{
+      const fa=a.item.ref_ideal?Math.max(0,a.item.ref_ideal-qDisp(a.item)):0;
+      const fb=b.item.ref_ideal?Math.max(0,b.item.ref_ideal-qDisp(b.item)):0;
+      return fb-fa;
+    });break;
+    case 'excesso-desc':arr.sort((a,b)=>{
+      const ea=a.item.ref_ideal?Math.max(0,qDisp(a.item)-a.item.ref_ideal):0;
+      const eb=b.item.ref_ideal?Math.max(0,qDisp(b.item)-b.item.ref_ideal):0;
+      return eb-ea;
+    });break;
+    case 'progresso-asc':arr.sort((a,b)=>{
+      const pa=a.item.ref_ideal?qDisp(a.item)/a.item.ref_ideal:99;
+      const pb=b.item.ref_ideal?qDisp(b.item)/b.item.ref_ideal:99;
+      return pa-pb;
+    });break;
+    case 'progresso-desc':arr.sort((a,b)=>{
+      const pa=a.item.ref_ideal?qDisp(a.item)/a.item.ref_ideal:-1;
+      const pb=b.item.ref_ideal?qDisp(b.item)/b.item.ref_ideal:-1;
+      return pb-pa;
+    });break;
+    case 'qtd-desc':arr.sort((a,b)=>(b.item.q||0)-(a.item.q||0));break;
+    case 'qtd-asc':arr.sort((a,b)=>(a.item.q||0)-(b.item.q||0));break;
+    default:arr.sort((a,b)=>{
+      if(catOrder[a.cat]!==catOrder[b.cat])return catOrder[a.cat]-catOrder[b.cat];
+      return a.idx-b.idx;
+    });
+  }
+  return arr;
+}
+
+function resumoItemHTML(entry){
+  const {item,catLabel,catIcon,cat,catShowRef,idx}=entry;
+  const q=qDisp(item);
+  const st=catShowRef?itemStatus(item):'na';
+  const p=pillInfo(st);
+  const stl=STATUS_PILL[item.s]||{bg:'var(--bg-alt)',c:'var(--ink-light)'};
+  const ttl=TIPO_PILL[item.t]||{bg:'var(--bg-alt)',c:'var(--ink-light)'};
+  const catShort=catLabel.replace('Roupas — ','').replace('Enxoval de tecido e acessórios','Tecido').replace(' e sono','').replace(' e saúde','').replace(' e transporte','');
+
+  let rightSide='';
+  if(catShowRef && item.ref_ideal>0){
+    const pct=Math.min(150,Math.round((q/item.ref_ideal)*100));
+    rightSide='<div class="ri-qtd-line"><strong>'+q+'</strong> / '+item.ref_ideal+'</div>'
+      +'<div class="ri-prog"><div class="ri-prog-fill '+progColor(pct)+'" style="width:'+Math.min(100,pct)+'%"></div></div>'
+      +'<div class="ri-pill"><span class="pill '+p.c+'">'+p.l+'</span></div>';
+  } else {
+    rightSide='<div class="ri-qtd-line">Qtd <strong>'+(item.q||0)+'</strong></div>';
+    if(item.pu>0){
+      const tot=(item.q||0)*(item.pu||0);
+      rightSide+='<div class="ri-qtd-line" style="font-size:10px">R$ '+tot.toLocaleString('pt-BR')+'</div>';
+    }
+  }
+
+  return '<div class="resumo-item" onclick="jumpToItem(\''+cat+'\','+idx+')" style="cursor:pointer">'
+    +'<div class="ri-main">'
+      +'<div class="ri-name">'+escapeHtml(item.n)+'</div>'
+      +'<div class="ri-meta">'
+        +'<span class="ri-cat">'+catIcon+' '+escapeHtml(catShort)+'</span>'
+        +'<span class="ri-st" style="background:'+stl.bg+';color:'+stl.c+'">'+(STATUS_LABEL[item.s]||item.s)+'</span>'
+        +'<span class="ri-tipo" style="background:'+ttl.bg+';color:'+ttl.c+'">'+(TIPO_LABEL[item.t]||'')+'</span>'
+        +(item.obs?'<span style="font-size:10.5px;color:var(--ink-soft);font-weight:500">'+escapeHtml(item.obs)+'</span>':'')
+      +'</div>'
+    +'</div>'
+    +'<div class="ri-right">'+rightSide+'</div>'
+  +'</div>';
+}
+
+function jumpToItem(catId,idx){
+  switchTab('enxoval');
+  collapsed[catId]=false;
+  renderAll();
+  setTimeout(()=>{
+    const section=document.getElementById('items-'+catId);
+    if(section){
+      const cards=section.querySelectorAll('.item-card');
+      if(cards[idx]){
+        cards[idx].scrollIntoView({behavior:'smooth',block:'center'});
+        cards[idx].style.transition='background .3s';
+        cards[idx].style.background='var(--mint-bg)';
+        setTimeout(()=>{cards[idx].style.background='';},1500);
+      }
+    }
+  },150);
+}
+
+function renderResumoSummary(entries){
+  let comp=0,reap=0,pend=0,disp=0,exc=0,falta=0;
+  entries.forEach(e=>{
+    const it=e.item;
+    if(it.s==='comprado')comp++;
+    else if(it.s==='reaproveitado')reap++;
+    else if(it.s==='pendente')pend++;
+    else if(it.s==='dispensável')disp++;
+    if(e.catShowRef && it.ref_ideal>0){
+      const st=itemStatus(it);
+      if(st==='exc')exc++;
+      if(st==='pend')falta++;
+    }
+  });
+  document.getElementById('resumo-summary').innerHTML=[
+    {c:'c-mint',l:'Comprados',v:comp,s:'itens'},
+    {c:'c-sky',l:'Reaproveitados',v:reap,s:'do 1º filho'},
+    {c:'c-butter',l:'Pendentes',v:pend,s:'a adquirir'},
+    {c:'c-coral',l:'Em excesso',v:exc,s:'acima do ideal'},
+    {c:'c-rose',l:'Em falta',v:falta,s:'abaixo do mínimo'},
+    {c:'c-lilac',l:'Dispensáveis',v:disp,s:'descartados'},
+  ].map(c=>'<div class="summary-card '+c.c+'"><div class="sc-label">'+c.l+'</div><div class="sc-value">'+c.v+'</div><div class="sc-sub">'+c.s+'</div></div>').join('');
+}
+
+function renderResumo(){
+  initResumoFilters();
+  const all=collectAllItems();
+  renderResumoSummary(all);
+  const filtered=all.filter(matchFilter);
+  const sorted=sortEntries(filtered);
+  const totalText=filtered.length===all.length
+    ? '<span>Mostrando <strong>'+filtered.length+'</strong> de '+all.length+' itens</span>'
+    : '<span>Filtrando <strong>'+filtered.length+'</strong> de '+all.length+' itens</span>';
+  document.getElementById('resumo-count').innerHTML=totalText+'<span style="font-size:10px;color:var(--ink-light)">toque em um item para abrir</span>';
+  const list=document.getElementById('resumo-list');
+  if(sorted.length===0){
+    list.innerHTML='<div class="ri-empty">Nenhum item corresponde aos filtros atuais.<br>Tente limpar ou ajustar os filtros.</div>';
+    return;
+  }
+  list.innerHTML=sorted.map(resumoItemHTML).join('');
+}
+
+// === Firebase boot ===
+// Estratégia:
+// 1. Mostra tela de login imediatamente
+// 2. Carrega cache local (loadData) já — assim, se o usuário voltar logado, a UI já tem algo enquanto o Firestore confirma
+// 3. Aguarda Firebase ready (module CDN async)
+// 4. Verifica se há sessão prévia (onAuthStateChanged)
+// 5. Se logado: esconde tela de login, conecta listener do Firestore, mostra sync bar
+// 6. Se não logado: mantém tela de login até clicar "Entrar com Google"
+
+let currentUser=null;
+let firestoreUnsubscribe=null;
+let firstSnapshotProcessed=false;
+
+function showAuthScreen(){
+  document.getElementById('auth-screen').style.display='flex';
+  document.getElementById('sync-bar').style.display='none';
+}
+function hideAuthScreen(){
+  document.getElementById('auth-screen').style.display='none';
+  document.getElementById('sync-bar').style.display='flex';
+}
+
+function updateUserBadge(user){
+  const av=document.getElementById('sync-avatar');
+  const nm=document.getElementById('sync-name');
+  if(av&&user.photoURL){av.src=user.photoURL;}
+  if(nm){
+    const display=user.displayName||user.email||'logado';
+    nm.textContent=display.split(' ')[0]; // só primeiro nome
+    nm.title=user.email||'';
+  }
+}
+
+window.loginGoogle=async function(){
+  const errEl=document.getElementById('auth-error');
+  const lblEl=document.getElementById('btn-login-label');
+  const btn=document.getElementById('btn-login');
+  errEl.classList.remove('show');errEl.textContent='';
+  lblEl.innerHTML='<span class="auth-loading"></span>';
+  btn.disabled=true;
+  try{
+    if(!window.FB){throw new Error('Firebase ainda carregando, aguarde 2 segundos e tente novamente.');}
+    await window.FB.signInWithPopup(window.FB.auth, window.FB.provider);
+    // Sucesso: onAuthStateChanged vai processar
+  }catch(err){
+    console.error('Erro no login:', err);
+    let msg='Não foi possível entrar. ';
+    if(err.code==='auth/popup-closed-by-user')msg='Login cancelado.';
+    else if(err.code==='auth/unauthorized-domain')msg='Domínio não autorizado. Verifique a configuração no Firebase.';
+    else if(err.code==='auth/popup-blocked')msg='O navegador bloqueou o popup. Habilite popups para este site.';
+    else msg+=err.message||err.code||'';
+    errEl.textContent=msg;
+    errEl.classList.add('show');
+  }finally{
+    lblEl.textContent='Entrar com Google';
+    btn.disabled=false;
+  }
+};
+
+window.logout=async function(){
+  if(!confirm('Sair da conta?'))return;
+  try{
+    if(firestoreUnsubscribe){firestoreUnsubscribe();firestoreUnsubscribe=null;}
+    await window.FB.signOut(window.FB.auth);
+  }catch(err){console.error('Erro ao sair:', err);}
+};
+
+// === Boas-vindas: primeiro acesso, Firestore vazio ===
+function showWelcome(){
+  document.getElementById('welcome-overlay').style.display='flex';
+}
+function hideWelcome(){
+  document.getElementById('welcome-overlay').style.display='none';
+}
+
+window.welcomeUseLocal=function(){
+  // Já temos data carregado de loadData(). Vamos só fazer um saveData para enviar para o Firestore.
+  hideWelcome();
+  // Garante que sanitização foi aplicada
+  sanitizeData(data);
+  saveData();
+  showToast('💾 Enviando seus dados para a nuvem...');
+};
+window.welcomeImportFile=function(){
+  document.getElementById('welcome-import-file').click();
+};
+window.welcomeImportHandler=function(ev){
+  const file=ev.target.files[0];
+  if(!file){hideWelcome();return;}
+  const reader=new FileReader();
+  reader.onload=e=>{
+    try{
+      const payload=JSON.parse(e.target.result);
+      if(payload.data){data=payload.data;sanitizeData(data);}
+      if(typeof payload.orcamento==='number'){document.getElementById('orc').value=payload.orcamento;}
+      if(payload.comprasCheck)comprasCheck=payload.comprasCheck;
+      hideWelcome();
+      renderAll();renderSummary();
+      saveData();
+      showToast('📤 Importado e sincronizando...');
+    }catch(err){
+      alert('Erro ao importar: '+err.message);
+    }
+  };
+  reader.readAsText(file);
+  ev.target.value='';
+};
+window.welcomeUseDefaults=function(){
+  data=JSON.parse(JSON.stringify(DEFAULT_DATA));
+  comprasCheck={};
+  document.getElementById('orc').value=5000;
+  sanitizeData(data);
+  hideWelcome();
+  renderAll();renderSummary();
+  saveData();
+  showToast('🌱 Iniciado com dados padrão');
+};
+
+// === Conecta listener do Firestore após login ===
+async function connectFirestore(){
+  if(!window.FB || !currentUser)return;
+  setSyncStatus('saving','Conectando...');
+  try{
+    const snap=await window.FB.getDoc(window.FB.DOC_REF);
+    if(!snap.exists()){
+      // Primeiro acesso de qualquer pessoa
+      showWelcome();
+      // (welcome handlers vão preparar dados e chamar saveData)
+    }else{
+      // Tem dados no Firestore: aplica
+      applyRemoteData(snap.data());
+    }
+    // Agora conecta listener em tempo real
+    firestoreUnsubscribe=window.FB.onSnapshot(window.FB.DOC_REF, (s)=>{
+      if(s.exists()){
+        if(firstSnapshotProcessed){
+          applyRemoteData(s.data());
+        }else{
+          firstSnapshotProcessed=true;
+        }
+      }
+    }, (err)=>{
+      console.error('Snapshot error:', err);
+      setSyncStatus('error','Erro: '+(err.code||err.message));
+    });
+    setSyncStatus('synced','Sincronizado');
+  }catch(err){
+    console.error('Erro ao conectar Firestore:', err);
+    setSyncStatus('error','Sem permissão ou erro de rede');
+    // Mostra detalhes
+    if(err.code==='permission-denied'){
+      const errEl=document.getElementById('auth-error');
+      // Pode ser que o usuário não está autorizado
+      showAuthScreen();
+      errEl.textContent='Seu e-mail ('+currentUser.email+') não está autorizado a acessar este enxoval. Peça ao administrador para incluir você nas regras do Firebase.';
+      errEl.classList.add('show');
+    }
+  }
+}
+
+// === Eventos online/offline ===
+window.addEventListener('online',()=>{
+  if(currentUser){setSyncStatus('synced','Sincronizado');flushSaveRemote();}
+});
+window.addEventListener('offline',()=>{
+  setSyncStatus('offline','Offline — alterações salvas localmente');
+});
+
+// === Boot ===
+loadData();renderAll();renderSummary();
+
+function bootFirebase(){
+  if(!window.FB){
+    // Aguarda evento firebase-ready
+    window.addEventListener('firebase-ready', bootFirebase, {once:true});
+    return;
+  }
+  window.FB.onAuthStateChanged(window.FB.auth, (user)=>{
+    if(user){
+      currentUser=user;
+      updateUserBadge(user);
+      hideAuthScreen();
+      firstSnapshotProcessed=false;
+      connectFirestore();
+    }else{
+      currentUser=null;
+      if(firestoreUnsubscribe){firestoreUnsubscribe();firestoreUnsubscribe=null;}
+      showAuthScreen();
+    }
+  });
+}
+bootFirebase();
+</script>
+</body>
+</html>
